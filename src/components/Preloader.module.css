@@ -1,0 +1,116 @@
+.preloader {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+}
+
+.preloader[data-phase="done"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.burn {
+  position: absolute;
+  inset: 0;
+}
+
+.burn canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ui {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.preloader:not([data-phase="loading"]) .ui {
+  animation: drop 0.35s ease forwards;
+}
+
+@keyframes drop {
+  to {
+    opacity: 0;
+    transform: translateY(calc(10 * var(--u)));
+  }
+}
+
+.status {
+  position: absolute;
+  left: var(--copy-left);
+  bottom: calc(120 * var(--u));
+  display: flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--status-size);
+  line-height: var(--status-lh);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+}
+
+.status[data-granted] {
+  color: var(--signal);
+}
+
+.dot {
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  margin-right: calc(10 * var(--u));
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 8px var(--signal);
+}
+
+.counter {
+  --lh: calc(var(--counter-size) * 0.8);
+  position: absolute;
+  left: var(--copy-left);
+  bottom: calc(36.8 * var(--u));
+  font-family: var(--font-mono);
+  font-style: italic;
+  font-size: var(--counter-size);
+  letter-spacing: -0.03em;
+  color: var(--white);
+  text-shadow: var(--counter-shadow);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(4 * var(--u));
+  background: var(--track);
+}
+
+.bar {
+  width: 100%;
+  height: 100%;
+  background: var(--cyan);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (max-width: 1023px) {
+  .status {
+    bottom: calc(92 * var(--u));
+  }
+
+  .counter {
+    bottom: calc(28.4 * var(--u));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader[data-phase="ready"] {
+    transition: opacity 0.2s linear;
+    opacity: 0;
+  }
+}

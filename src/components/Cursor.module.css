@@ -1,0 +1,77 @@
+.cursor {
+  display: none;
+}
+
+@media (pointer: fine) {
+  .cursor {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .cursor[data-enabled].visible {
+    opacity: 1;
+  }
+}
+
+.ring,
+.dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ring {
+  width: calc(36 * var(--u));
+  height: calc(36 * var(--u));
+  border: 1px solid var(--white);
+  background: var(--orbit-fill);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition:
+    transform 0.3s var(--ease-out),
+    background 0.3s ease;
+}
+
+.dot {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  background: var(--cyan);
+  box-shadow: var(--dot-shadow);
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  top: calc(26 * var(--u));
+  font-family: var(--font-mono);
+  font-size: var(--cursor-size);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-50%) translateY(calc(-4 * var(--u)));
+  transition:
+    opacity 0.2s ease,
+    transform 0.3s var(--ease-out);
+}
+
+.hover .ring {
+  transform: translate(-50%, -50%) scale(1.16);
+  background: var(--orbit-fill-hover);
+}
+
+.labelled .label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

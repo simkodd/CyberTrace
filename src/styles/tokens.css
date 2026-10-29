@@ -1,0 +1,102 @@
+/* CyberTrace design tokens. Every size is calc(N * var(--u)), N in design px. */
+:root {
+  /* scale: desktop designed at 1440 × 900 */
+  --u: min(100vw / 1440, 100svh / 760);
+
+  /* colours */
+  --night: #02050e;
+  --stage: #050a18;
+  --white: #ffffff;
+  --ink: #021016;
+  --cyan: #2ee6f6;
+  --signal: #39f58a;
+  --deep: #050e22;
+  --track: rgba(46, 230, 246, 0.18);
+  --pill-fill: rgba(2, 10, 24, 0.38);
+  --card-fill: rgba(255, 255, 255, 0.05);
+  --card-tint: rgba(3, 12, 28, 0.42);
+  --glass-edge: rgba(120, 240, 255, 0.3);
+  --orbit-fill: rgba(46, 230, 246, 0.3);
+  --orbit-fill-hover: rgba(46, 230, 246, 0.45);
+  --tick-off: rgba(255, 255, 255, 0.25);
+
+  --shade:
+    radial-gradient(120% 85% at 50% 42%, transparent 55%, rgba(2, 5, 14, 0.6)),
+    linear-gradient(180deg, rgba(2, 5, 14, 0.45), transparent 22%, transparent 45%, rgba(2, 5, 14, 0.78));
+  --card-shadow: 0 calc(16 * var(--u)) calc(50 * var(--u)) rgba(0, 8, 24, 0.35);
+  --dot-shadow: 0 0 calc(10 * var(--u)) rgba(46, 230, 246, 0.7);
+  --counter-shadow: 0 0 calc(24 * var(--u)) rgba(46, 230, 246, 0.55);
+
+  /* type */
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --h1-size: calc(80 * var(--u));
+  --h2-size: calc(68 * var(--u));
+  --h-lh: calc(72 * var(--u));
+  --h-gap: calc(16 * var(--u));
+  --h-pad: calc(12.8 * var(--u));
+  --counter-size: calc(92 * var(--u));
+  --body-size: calc(18 * var(--u));
+  --body-lh: calc(21.96 * var(--u));
+  --menu-size: calc(18 * var(--u));
+  --menu-lh: calc(21 * var(--u));
+  --nav-size: calc(16 * var(--u));
+  --nav-lh: calc(19 * var(--u));
+  --cursor-size: calc(14 * var(--u));
+  --status-size: calc(12 * var(--u));
+  --status-lh: calc(14 * var(--u));
+  --card-title-size: calc(28 * var(--u));
+  --card-title-lh: calc(34 * var(--u));
+  --card-text-size: calc(18 * var(--u));
+  --card-text-lh: calc(21.6 * var(--u));
+  --logo-h: calc(33 * var(--u));
+  --wordmark-size: calc(26 * var(--u));
+
+  /* spacing & shape */
+  --header-py: calc(20 * var(--u));
+  --header-px: calc(28 * var(--u));
+  --control-h: calc(41 * var(--u));
+  --copy-left: calc(28 * var(--u));
+  --copy-right: calc(29 * var(--u));
+  --copy-bottom: calc(28 * var(--u));
+  --copy-bottom-last: calc(28 * var(--u));
+  --card-w: calc(330 * var(--u));
+  --card-radius: calc(28 * var(--u));
+  --card-pad: calc(24 * var(--u)) calc(24 * var(--u)) calc(40 * var(--u));
+  --pill-radius: 99px;
+  --scene-h: 380vh;
+}
+
+/* phones and tablets: designed at 415 wide */
+@media (max-width: 1023px) {
+  :root {
+    --u: min(100vw / 415, 100svh / 760);
+
+    --h1-size: calc(49.8 * var(--u));
+    --h2-size: calc(40 * var(--u));
+    --h-lh: calc(44.82 * var(--u));
+    --h-gap: calc(10 * var(--u));
+    --h-pad: calc(7.97 * var(--u));
+    --counter-size: calc(66.7 * var(--u));
+    --body-size: calc(16 * var(--u));
+    --body-lh: calc(19.52 * var(--u));
+    --status-size: calc(11 * var(--u));
+    --status-lh: calc(13 * var(--u));
+    --card-title-size: calc(24 * var(--u));
+    --card-title-lh: calc(29 * var(--u));
+    --card-text-size: calc(16 * var(--u));
+    --card-text-lh: calc(19.2 * var(--u));
+    --logo-h: calc(26.61 * var(--u));
+    --wordmark-size: calc(20.7 * var(--u));
+
+    --header-py: calc(16 * var(--u));
+    --header-px: calc(18 * var(--u));
+    --copy-left: calc(18 * var(--u));
+    --copy-right: calc(18 * var(--u));
+    --copy-bottom: calc(22 * var(--u));
+    --copy-bottom-last: calc(18 * var(--u));
+    --card-pad: calc(20 * var(--u)) calc(20 * var(--u)) calc(28 * var(--u));
+  }
+}

@@ -1,0 +1,28 @@
+.logo {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  height: var(--logo-h);
+}
+
+.mark {
+  width: var(--logo-h);
+  height: var(--logo-h);
+  object-fit: contain;
+  /* the mark is drawn with a glow; let it breathe slightly past its box */
+  transform: scale(1.18);
+}
+
+.wordmark {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--wordmark-size);
+  line-height: var(--logo-h);
+  letter-spacing: -0.02em;
+  color: var(--white);
+  white-space: nowrap;
+}
+
+.accent {
+  color: var(--cyan);
+}

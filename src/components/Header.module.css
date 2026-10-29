@@ -1,0 +1,121 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+  padding: var(--header-py) var(--header-px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0;
+}
+
+.revealed {
+  animation: rise 0.8s var(--ease-out) 0.15s forwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(18 * var(--u)), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.logoLink {
+  display: block;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+}
+
+.pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  padding: calc(4 * var(--u));
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--pill-radius);
+  background: var(--pill-fill);
+}
+
+.glass {
+  position: absolute;
+  z-index: 0;
+  opacity: 0.92;
+  max-width: none;
+  pointer-events: none;
+}
+
+.link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  font-size: var(--nav-size);
+  line-height: var(--nav-lh);
+  padding: calc(6 * var(--u)) calc(16 * var(--u));
+  border-radius: var(--pill-radius);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.link:not(.active):hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.active {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+.menu {
+  display: flex;
+}
+
+.menuLabel {
+  height: var(--control-h);
+  padding: 0 calc(20 * var(--u));
+  border-radius: var(--pill-radius);
+  background: var(--cyan);
+  color: var(--ink);
+  font-size: var(--menu-size);
+  line-height: var(--menu-lh);
+}
+
+.menuRound {
+  width: var(--control-h);
+  height: var(--control-h);
+  border-radius: 50%;
+  background: var(--cyan);
+  display: grid;
+  place-items: center;
+}
+
+.icon {
+  width: calc(12 * var(--u));
+  height: calc(12 * var(--u));
+  fill: var(--ink);
+}
+
+@media (max-width: 1023px) {
+  .pill,
+  .menuLabel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revealed {
+    animation-duration: 0.01ms;
+    animation-delay: 0s;
+  }
+}

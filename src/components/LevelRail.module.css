@@ -1,0 +1,61 @@
+.rail {
+  position: absolute;
+  left: 50%;
+  top: calc(20 * var(--u));
+  transform: translateX(-50%);
+  height: var(--control-h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--u));
+}
+
+.labels {
+  display: grid;
+}
+
+.label {
+  grid-area: 1 / 1;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--status-size);
+  line-height: var(--status-lh);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.label[data-on] {
+  opacity: 1;
+}
+
+.ticks {
+  display: flex;
+  gap: calc(6 * var(--u));
+}
+
+.tick {
+  width: calc(28 * var(--u));
+  height: calc(2 * var(--u));
+  border-radius: calc(1 * var(--u));
+  background: var(--tick-off);
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.tick[data-on] {
+  background: var(--cyan);
+}
+
+.tick[data-current] {
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+@media (max-width: 1023px) {
+  .rail {
+    display: none;
+  }
+}
