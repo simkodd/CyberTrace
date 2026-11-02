@@ -66,7 +66,7 @@
   --card-radius: calc(28 * var(--u));
   --card-pad: calc(24 * var(--u)) calc(24 * var(--u)) calc(40 * var(--u));
   --pill-radius: 99px;
-  --scene-h: 380vh;
+  --scene-h: 520vh;
 }
 
 /* phones and tablets: designed at 415 wide */

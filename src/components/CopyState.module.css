@@ -10,6 +10,7 @@
   will-change: opacity, transform;
 }
 
+.hero,
 .mid,
 .final {
   opacity: 0;
@@ -86,23 +87,6 @@
   box-shadow: 0 0 calc(24 * var(--u)) rgba(46, 230, 246, 0.45);
 }
 
-/* M3: the hero's intro reveal */
-.intro .word {
-  animation: reveal 1.3s var(--ease-out) calc(0.8s + var(--i) * 0.11s) forwards;
-}
-
-.intro .detail {
-  animation: reveal 0.8s var(--ease-out) 1.65s forwards;
-}
-
-@keyframes reveal {
-  to {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
-}
-
 @media (max-width: 1023px) {
   .block {
     grid-template-columns: 1fr;
@@ -127,11 +111,5 @@
 @media (prefers-reduced-motion: reduce) {
   .word {
     transition: none;
-  }
-
-  .intro .word,
-  .intro .detail {
-    animation-duration: 0.01ms;
-    animation-delay: 0s;
   }
 }

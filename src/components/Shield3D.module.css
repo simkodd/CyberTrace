@@ -1,0 +1,112 @@
+/* Sits in the stage above the shade, below the copy. The scroll loop sets transform and opacity. */
+.anchor {
+  --size: calc(560 * var(--u));
+  --slice: calc(2.4 * var(--u));
+  --outline: polygon(
+    50% 8.1%, 56.5% 11.8%, 64.9% 15.6%, 72.8% 18.1%, 78.8% 19.4%, 82.2% 20.7%, 82.3% 30.8%, 82% 38.3%,
+    80.9% 47.1%, 79.3% 54.7%, 77% 60.9%, 73.5% 67.3%, 69.6% 72.3%, 64.3% 77.3%, 58.1% 82.3%, 50% 87.4%,
+    41.9% 82.3%, 35.7% 77.3%, 30.4% 72.3%, 26.5% 67.3%, 23% 60.9%, 20.7% 54.7%, 19.1% 47.1%, 18% 38.3%,
+    17.7% 30.8%, 17.8% 20.7%, 21.2% 19.4%, 27.2% 18.1%, 35.1% 15.6%, 43.5% 11.8%
+  );
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  z-index: 2;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.lens {
+  width: 100%;
+  height: 100%;
+  perspective: calc(1500 * var(--u));
+}
+
+.rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  backface-visibility: hidden;
+}
+
+.halo {
+  transform: translateZ(calc(-72 * var(--u)));
+  opacity: 0.85;
+}
+
+/* the body: solid slices behind the face, darker towards the back */
+.slice {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--outline);
+  background: linear-gradient(135deg, #2fd9ee, #0b5f96 55%, #06305e);
+  filter: brightness(calc(1 - var(--i) * 0.04));
+  transform: translateZ(calc(var(--i) * var(--slice) * -1));
+}
+
+.face {
+  transform: translateZ(0);
+}
+
+.scan {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: var(--outline);
+  transform: translateZ(calc(5 * var(--u)));
+}
+
+.scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 18%;
+  background: linear-gradient(180deg, transparent, rgba(120, 245, 255, 0.14) 50%, transparent);
+  animation: sweep 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes sweep {
+  from {
+    top: 0%;
+  }
+  to {
+    top: 76%;
+  }
+}
+
+.rim {
+  transform: translateZ(calc(12 * var(--u)));
+}
+
+.print {
+  transform: translateZ(calc(26 * var(--u)));
+  filter: drop-shadow(0 0 calc(7 * var(--u)) rgba(46, 230, 246, 0.8));
+}
+
+@media (max-width: 1023px) {
+  .anchor {
+    --size: calc(380 * var(--u));
+    top: 36%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan::after {
+    animation: none;
+    top: 42%;
+  }
+}
