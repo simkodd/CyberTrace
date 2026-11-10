@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useGame } from "./GameContext";
+import { LAST_LEVEL, useGame } from "./GameContext";
 import Desktop from "./os/Desktop";
 import Hud from "./os/Hud";
 import MissionPanel from "./os/MissionPanel";
@@ -10,12 +10,16 @@ import { appById, type AppId } from "./os/apps";
 import FileExplorer from "./apps/FileExplorer";
 import TextViewer from "./apps/TextViewer";
 import CipherTool from "./apps/CipherTool";
+import KeywordSubmit from "./apps/KeywordSubmit";
+import LevelComplete, { type ScoreBreakdown } from "./apps/LevelComplete";
+import { calculateScore, checkKeyword, getLevel } from "./engine/levelRunner";
 import os from "./os/os.module.css";
 import styles from "./GamePage.module.css";
 
 /** /play: tarayıcıda çalışan sanal işletim sisteminin ana ekranı. */
 export default function GamePage() {
   const { state, dispatch } = useGame();
+  const level = getLevel(state.currentLevel);
 
   // Sayfa açılınca oyunu başlat; süre akmaya başlar.
   useEffect(() => {
@@ -34,6 +38,9 @@ export default function GamePage() {
     openApp("viewer");
   };
 
+  // Doğru cevaptan sonra gösterilen puan dökümü (null = ekran kapalı).
+  const [completed, setCompleted] = useState<ScoreBreakdown | null>(null);
+
   // Her pencerenin içinde hangi uygulamanın görüneceği.
   const renderApp = (id: AppId) => {
     switch (id) {
@@ -43,6 +50,25 @@ export default function GamePage() {
         return <TextViewer fileName={openFile} />;
       case "cipher":
         return <CipherTool />;
+      case "keyword":
+        if (!level) return <p>No keyword needed yet.</p>;
+        return (
+          <KeywordSubmit
+            key={level.id}
+            check={(value) => checkKeyword(level, value)}
+            onWrong={() => dispatch({ type: "WRONG_ANSWER" })}
+            onCorrect={() => {
+              // Puanı şimdi dondur, seviyeyi "Next level"a basınca bitir.
+              setCompleted({
+                ...calculateScore(state),
+                hintsUsed: state.hintsUsed,
+                wrongAnswers: state.wrongAnswers,
+                timeElapsed: state.timeElapsed,
+              });
+              win.close("keyword");
+            }}
+          />
+        );
       default:
         return <p>{appById(id).title} — coming soon.</p>;
     }
@@ -72,10 +98,23 @@ export default function GamePage() {
           </Window>
         ))}
 
-        <MissionPanel />
+        <MissionPanel onSubmitClick={() => openApp("keyword")} />
       </main>
 
       <Taskbar openApps={openApps} activeId={win.activeId as AppId | null} onSelect={win.focus} />
+
+      {completed ? (
+        <LevelComplete
+          level={state.currentLevel}
+          title={level?.title ?? ""}
+          breakdown={completed}
+          isLast={state.currentLevel >= LAST_LEVEL}
+          onNext={() => {
+            dispatch({ type: "COMPLETE_LEVEL", points: completed.total });
+            setCompleted(null);
+          }}
+        />
+      ) : null}
     </div>
   );
 }
