@@ -1,56 +1,82 @@
+import { useState, type FormEvent } from "react";
 import { useGame } from "../GameContext";
+import { SCORING, useLevelRunner } from "../engine/levelRunner";
 import styles from "./os.module.css";
 
-// Geçici metinler: 7–8 Kasım'da level JSON'larından gelecek.
-const MISSIONS: Record<number, { title: string; text: string }> = {
-  1: {
-    title: "Cryptography",
-    text: "An attacker left an encrypted note on the server. Decode it and find the keyword.",
-  },
-  2: {
-    title: "Phishing",
-    text: "Six new emails arrived. Three of them are traps. Find them and reveal the keyword.",
-  },
-};
 const HINT_COUNT = 3;
-const HINT_COST = 100;
+
+type Feedback = { kind: "ok" | "bad"; text: string } | null;
 
 export default function MissionPanel() {
-  const { state, dispatch } = useGame();
-  const mission = MISSIONS[state.currentLevel] ?? MISSIONS[1];
+  const { state } = useGame();
+  const { level, hints, submit, revealHint } = useLevelRunner();
+  const [answer, setAnswer] = useState("");
+  const [feedback, setFeedback] = useState<Feedback>(null);
+
+  const onSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const result = submit(answer);
+    if (result.status === "empty") setFeedback({ kind: "bad", text: "Type a keyword first." });
+    if (result.status === "wrong") setFeedback({ kind: "bad", text: `Access denied. −${SCORING.wrongCost}` });
+    if (result.status === "correct") {
+      setFeedback({ kind: "ok", text: `Access granted. +${result.score.total} points` });
+      setAnswer("");
+    }
+  };
 
   return (
     <aside className={styles.panel} aria-label="Mission">
       <p className={styles.eyebrow}>Mission</p>
       <h1 className={styles.heading}>
-        Level {state.currentLevel} — {mission.title}
+        Level {state.currentLevel} — {level?.title ?? "Coming soon"}
       </h1>
-      <p className={styles.missionText}>{mission.text}</p>
+      <p className={styles.missionText}>{level?.mission ?? "This level is still being built."}</p>
 
       <p className={styles.eyebrow}>Hints</p>
       <ul className={styles.hints}>
-        {Array.from({ length: HINT_COUNT }, (_, i) => {
-          const used = i < state.hintsUsed;
-          const isNext = i === state.hintsUsed;
-          return (
-            <li key={i}>
+        {Array.from({ length: HINT_COUNT }, (_, i) => (
+          <li key={i}>
+            {hints[i] ? (
+              <p className={styles.hintText}>
+                <strong>Hint {i + 1}:</strong> {hints[i]}
+              </p>
+            ) : (
               <button
                 type="button"
                 className={styles.hint}
-                disabled={!isNext}
-                onClick={() => dispatch({ type: "USE_HINT" })}
+                disabled={!level || i !== state.hintsUsed}
+                onClick={revealHint}
               >
-                Hint {i + 1} · {used ? "unlocked" : `locked · −${HINT_COST}`}
+                Hint {i + 1} · locked · −{SCORING.hintCost}
               </button>
-            </li>
-          );
-        })}
+            )}
+          </li>
+        ))}
       </ul>
 
-      {/* 6 Kasım: Somia'nın KeywordSubmit penceresini açacak */}
-      <button type="button" className={styles.submit}>
-        Submit keyword
-      </button>
+      {/* Geçici: Somia'nın KeywordSubmit penceresi gelince oradan da aynı submit() kullanılacak */}
+      <form className={styles.keywordForm} onSubmit={onSubmit}>
+        {feedback ? (
+          <p className={feedback.kind === "ok" ? styles.feedbackOk : styles.feedbackBad} role="status">
+            {feedback.text}
+          </p>
+        ) : null}
+        <input
+          className={styles.keywordInput}
+          value={answer}
+          onChange={(e) => {
+            setAnswer(e.target.value);
+            setFeedback(null);
+          }}
+          placeholder="Type the keyword"
+          aria-label="Keyword"
+          autoComplete="off"
+          spellCheck={false}
+        />
+        <button type="submit" className={styles.submit} disabled={!level}>
+          Submit keyword
+        </button>
+      </form>
     </aside>
   );
 }

@@ -6,18 +6,12 @@ import MissionPanel from "./os/MissionPanel";
 import Taskbar from "./os/Taskbar";
 import Window from "./os/Window";
 import { useWindows } from "./os/Usewindows";
-import type { AppId } from "./os/apps";
+import { appById, type AppId } from "./os/apps";
 import os from "./os/os.module.css";
 import styles from "./GamePage.module.css";
 
 // Pencere başlıkları. apps.ts'te zaten bir başlık listesi varsa onu kullanın.
-const TITLES: Record<string, string> = {
-  FileExplorer: "File Explorer",
-  TextViewer: "Text Viewer",
-  CipherTool: "Cipher Tool",
-  KeywordSubmit: "Keyword",
-  MailClient: "Mail",
-};
+
 
 /** /play: tarayıcıda çalışan sanal işletim sisteminin ana ekranı. */
 export default function GamePage() {
@@ -30,7 +24,7 @@ export default function GamePage() {
 
   // Açık pencereler: Desktop, Taskbar ve pencereler aynı listeyi kullanır.
   const win = useWindows();
-  const openApp = (id: AppId) => win.open(id, TITLES[id] ?? id);
+    const openApp = (id: AppId) => win.open(id, appById(id).title);
   const openApps = win.windows.map((w) => w.id as AppId);
 
   return (
