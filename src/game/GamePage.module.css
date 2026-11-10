@@ -1,0 +1,21 @@
+/* Tüm ekranı kaplayan sanal işletim sistemi */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--night, #0b1220);
+  color: var(--white, #e6edf7);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+/* Masaüstü alanı: hafif camgöbeği ızgara */
+.desktop {
+  position: relative;
+  flex: 1;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
