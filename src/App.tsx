@@ -47,6 +47,12 @@ type Layer = {
 };
 
 export default function App() {
+    // Landing açıkken sistem imlecini gizle; /play'e geçince geri gelsin.
+  useEffect(() => {
+    document.documentElement.classList.add("custom-cursor");
+    return () => document.documentElement.classList.remove("custom-cursor");
+  }, []);
+  
   const [phase, setPhase] = useState<Phase>("loading");
   const introStarted = phase === "ready" || phase === "done";
 
@@ -384,7 +390,7 @@ export default function App() {
               line1="Trust nothing."
               line2="Trace everything."
               text="A gamified cyber-security lab in your browser. Crack ciphers, catch phishing, read logs. No install."
-              button={{ label: "Accept the Mission", href: "#play", cursorLabel: "Start" }}
+              button={{ label: "Accept the Mission", href: "/play", cursorLabel: "Start" }}
             />
             <CopyState
               id="mid"

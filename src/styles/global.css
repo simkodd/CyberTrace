@@ -40,11 +40,12 @@ img {
   display: block;
 }
 
+/* Özel imleç yalnızca landing açıkken (App, <html>'e custom-cursor sınıfını ekler) */
 @media (pointer: fine) {
-  html,
-  body,
-  a,
-  button {
+  html.custom-cursor,
+  html.custom-cursor body,
+  html.custom-cursor a,
+  html.custom-cursor button {
     cursor: none;
   }
 }
