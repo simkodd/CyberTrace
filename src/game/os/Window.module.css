@@ -1,0 +1,89 @@
+/* Renkler tokens.css'teki değişkenlerden gelir.
+   Parantezdeki ikinci değer, değişken bulunamazsa kullanılan yedek renktir.
+   tokens.css'teki gerçek değişken adlarıyla değiştirin. */
+
+.window {
+  position: absolute;
+  width: min(560px, 90vw);
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface, #0f1720);
+  border: 1px solid var(--color-border, #1f2a37);
+  border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  cursor: auto;
+}
+
+.active {
+  border-color: var(--color-accent, #4ade80);
+}
+
+.titleBar {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 12px;
+  background: var(--color-surface-2, #111c27);
+  border-bottom: 1px solid var(--color-border, #1f2a37);
+  cursor: grab;
+  user-select: none;
+  touch-action: none; /* dokunmatik ekranda sürüklerken sayfa kaymasın */
+}
+
+.titleBar:active {
+  cursor: grabbing;
+}
+
+.title {
+  font-size: 13px;
+  color: var(--color-text-muted, #9ca3af);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.active .title {
+  color: var(--color-text, #e5e7eb);
+}
+
+.controls {
+  display: flex;
+  gap: 4px;
+}
+
+.control {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-muted, #9ca3af);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.control:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text, #e5e7eb);
+}
+
+.close:hover {
+  background: #b42318;
+  color: #fff;
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--color-accent, #4ade80);
+  outline-offset: 1px;
+}
+
+.body {
+  flex: 1;
+  padding: 16px;
+  color: var(--color-text, #e5e7eb);
+  overflow: auto;
+}
