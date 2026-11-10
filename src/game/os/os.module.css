@@ -138,7 +138,7 @@
 }
 
 .submit {
-  margin-top: auto;
+ 
   padding: 10px 12px;
   border-radius: 6px;
   background: var(--os-accent);
@@ -182,4 +182,46 @@
   font-size: 13px;
   color: var(--os-muted);
   font-variant-numeric: tabular-nums;
+}
+/* ---------- İpucu metni ve keyword kutusu ---------- */
+.hintText {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--os-accent-bg);
+  color: var(--os-text, #e6edf7);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.keywordForm {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.keywordInput {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--os-line);
+  background: var(--os-raised);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.keywordInput:focus {
+  outline: none;
+  border-color: var(--os-accent);
+}
+
+.feedbackOk {
+  font-size: 12px;
+  color: #4ade80;
+}
+
+.feedbackBad {
+  font-size: 12px;
+  color: #f87171;
 }

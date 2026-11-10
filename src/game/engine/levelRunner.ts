@@ -1,0 +1,132 @@
+import { useGame, type GameState } from "../GameContext";
+
+/* ------------------------------------------------------------------ */
+/* 1. Seviye verisinin tipleri (docs/levels.md ile aynı)                */
+/* ------------------------------------------------------------------ */
+
+export type LevelFile = { name: string; type: "text"; content: string };
+
+export type LevelEmail = {
+  id: string;
+  from: string;
+  subject: string;
+  date: string;
+  body: string;
+  link?: { text: string; href: string };
+  headers?: string;
+  isPhishing: boolean;
+  clues?: string[];
+};
+
+export type LevelData = {
+  id: number;
+  title: string;
+  mission: string;
+  files: LevelFile[];
+  emails?: LevelEmail[];
+  apps: string[];
+  keyword: string;
+  hints: string[];
+};
+
+/* ------------------------------------------------------------------ */
+/* 2. Seviyeleri yükle: src/game/levels/levelX.json otomatik bulunur    */
+/* ------------------------------------------------------------------ */
+
+const modules = import.meta.glob<{ default: LevelData }>("../levels/level*.json", { eager: true });
+
+const LEVELS: Record<number, LevelData> = {};
+for (const mod of Object.values(modules)) {
+  LEVELS[mod.default.id] = mod.default;
+}
+
+export function getLevel(id: number): LevelData | undefined {
+  return LEVELS[id];
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Keyword kontrolü                                                  */
+/* ------------------------------------------------------------------ */
+
+// Boşlukları atar ve büyük harfe çevirir. "en-US": Türkçe klavyede
+// "firewall" yazan oyuncu "FİREWALL" değil "FIREWALL" elde etsin diye.
+export function normalizeKeyword(input: string): string {
+  return input.replace(/\s+/g, "").toLocaleUpperCase("en-US");
+}
+
+export function checkKeyword(level: LevelData, input: string): boolean {
+  return normalizeKeyword(input) === normalizeKeyword(level.keyword);
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Puan                                                              */
+/* ------------------------------------------------------------------ */
+
+export const SCORING = {
+  base: 1000,
+  hintCost: 100,
+  wrongCost: 25,
+  timeBonusMax: 300,
+} as const;
+
+export type ScoreBreakdown = {
+  base: number;
+  hintPenalty: number;
+  wrongPenalty: number;
+  timeBonus: number;
+  total: number;
+};
+
+export function calculateScore(
+  s: Pick<GameState, "hintsUsed" | "wrongAnswers" | "timeElapsed">,
+): ScoreBreakdown {
+  const hintPenalty = s.hintsUsed * SCORING.hintCost;
+  const wrongPenalty = s.wrongAnswers * SCORING.wrongCost;
+  const timeBonus = Math.max(0, SCORING.timeBonusMax - s.timeElapsed);
+  const total = Math.max(0, SCORING.base - hintPenalty - wrongPenalty + timeBonus);
+  return { base: SCORING.base, hintPenalty, wrongPenalty, timeBonus, total };
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Bileşenlerin kullanacağı hook                                     */
+/* ------------------------------------------------------------------ */
+
+export type SubmitResult =
+  | { status: "empty" }
+  | { status: "wrong" }
+  | { status: "correct"; score: ScoreBreakdown };
+
+/**
+ * Kullanım: const { level, hints, submit, revealHint } = useLevelRunner();
+ * submit("firewall") → doğruysa seviyeyi bitirir ve puan dökümünü döndürür
+ * (Somia'nın LevelComplete ekranı bu dökümü gösterecek).
+ */
+export function useLevelRunner() {
+  const { state, dispatch } = useGame();
+  const level = getLevel(state.currentLevel);
+
+  const submit = (input: string): SubmitResult => {
+    if (!normalizeKeyword(input)) return { status: "empty" };
+    if (!level || state.status !== "playing") return { status: "wrong" };
+
+    if (!checkKeyword(level, input)) {
+      dispatch({ type: "WRONG_ANSWER" });
+      return { status: "wrong" };
+    }
+
+    const score = calculateScore(state);
+    dispatch({ type: "COMPLETE_LEVEL", points: score.total });
+    return { status: "correct", score };
+  };
+
+  const revealHint = () => {
+    if (level && state.hintsUsed < level.hints.length) dispatch({ type: "USE_HINT" });
+  };
+
+  return {
+    level,
+    hints: level ? level.hints.slice(0, state.hintsUsed) : [],
+    submit,
+    revealHint,
+  };
+}
