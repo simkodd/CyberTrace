@@ -8,14 +8,27 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import { GameProvider } from "./game/GameContext";
 import DebugPanel from "./game/DebugPanel";
-// ⚠ Sizin main.tsx'inizdeki CSS import satırlarını (ör. import "./index.css";) silmeyin, burada bırakın.
+import GamePage from "./game/GamePage";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<App />} />
-        <Route path="/play"
+
+        {/* Oyun ekranı */}
+        <Route
+          path="/play"
+          element={
+            <GameProvider>
+              <GamePage />
+            </GameProvider>
+          }
+        />
+
+        {/* Somia'nın test paneli: geliştirme sırasında durumu kontrol etmek için */}
+        <Route
+          path="/debug"
           element={
             <GameProvider>
               <DebugPanel />
