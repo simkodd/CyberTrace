@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { Link } from "react-router-dom";
 import styles from "./CopyState.module.css";
 
 type Props = {
@@ -41,11 +42,17 @@ export default function CopyState({ id, line1, line2, text, button }: Props) {
       </h2>
       <div data-detail className={styles.detail}>
         <p className={styles.text}>{text}</p>
-        {button ? (
-          <a href={button.href} className={styles.button} data-cursor-label={button.cursorLabel}>
-            {button.label}
-          </a>
-        ) : null}
+       {button ? (
+  button.href.startsWith("/") ? (
+    <Link to={button.href} className={styles.button} data-cursor-label={button.cursorLabel}>
+      {button.label}
+    </Link>
+  ) : (
+    <a href={button.href} className={styles.button} data-cursor-label={button.cursorLabel}>
+      {button.label}
+    </a>
+  )
+) : null}
       </div>
     </section>
   );
