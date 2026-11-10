@@ -1,0 +1,91 @@
+/* Renkler tokens.css'ten gelir; parantezdeki ikinci değer yedek renktir. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000; /* pencerelerin üstünde */
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(2, 6, 12, 0.72);
+  cursor: auto;
+}
+
+.card {
+  width: min(420px, 100%);
+  padding: 28px;
+  background: var(--color-surface, #0f1720);
+  border: 1px solid var(--color-accent, #22d3ee);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  color: var(--color-text, #e5e7eb);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #22c55e;
+}
+
+.title {
+  margin: 0 0 20px;
+  font-size: 24px;
+}
+
+.rows {
+  margin: 0 0 24px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border, #1f2a37);
+  font-variant-numeric: tabular-nums;
+}
+
+.row dt {
+  color: var(--color-text-muted, #9ca3af);
+}
+
+.row dd {
+  margin: 0;
+}
+
+.minus {
+  color: #f04438;
+}
+
+.plus {
+  color: #22c55e;
+}
+
+.total {
+  border-bottom: none;
+  padding-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.total dt {
+  color: var(--color-text, #e5e7eb);
+}
+
+.button {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  font-weight: 600;
+  color: #04121a;
+  background: var(--color-accent, #22d3ee);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-text, #e5e7eb);
+  outline-offset: 2px;
+}

@@ -1,0 +1,106 @@
+/* Renkler tokens.css'ten gelir; parantezdeki ikinci değer yedek renktir. */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #9ca3af);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  font: inherit;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text, #e5e7eb);
+  background: var(--color-bg, #0b0f14);
+  border: 1px solid var(--color-border, #1f2a37);
+  border-radius: 8px;
+  outline: none;
+  cursor: text;
+}
+
+.input:focus {
+  border-color: var(--color-accent, #22d3ee);
+}
+
+.inputWrong {
+  border-color: #f04438;
+}
+
+.inputCorrect {
+  border-color: #22c55e;
+  color: #22c55e;
+}
+
+.button {
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: #04121a;
+  background: var(--color-accent, #22d3ee);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-text, #e5e7eb);
+  outline-offset: 2px;
+}
+
+.status {
+  min-height: 1.4em; /* mesaj gelince pencere zıplamasın */
+  margin: 0;
+  font-size: 14px;
+}
+
+.wrong {
+  color: #f04438;
+}
+
+.correct {
+  color: #22c55e;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Yanlış cevapta kısa sarsılma */
+.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+/* "Hareketi azalt" ayarı açık olanlarda sarsılma yok, sadece kırmızı kenar kalır. */
+@media (prefers-reduced-motion: reduce) {
+  .shake {
+    animation: none;
+  }
+}
