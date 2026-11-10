@@ -1,28 +1,14 @@
-import { useState, type FormEvent } from "react";
 import { useGame } from "../GameContext";
 import { SCORING, useLevelRunner } from "../engine/levelRunner";
 import styles from "./os.module.css";
 
 const HINT_COUNT = 3;
 
-type Feedback = { kind: "ok" | "bad"; text: string } | null;
+type Props = { onSubmitClick: () => void };
 
-export default function MissionPanel() {
+export default function MissionPanel({ onSubmitClick }: Props) {
   const { state } = useGame();
-  const { level, hints, submit, revealHint } = useLevelRunner();
-  const [answer, setAnswer] = useState("");
-  const [feedback, setFeedback] = useState<Feedback>(null);
-
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    const result = submit(answer);
-    if (result.status === "empty") setFeedback({ kind: "bad", text: "Type a keyword first." });
-    if (result.status === "wrong") setFeedback({ kind: "bad", text: `Access denied. −${SCORING.wrongCost}` });
-    if (result.status === "correct") {
-      setFeedback({ kind: "ok", text: `Access granted. +${result.score.total} points` });
-      setAnswer("");
-    }
-  };
+  const { level, hints, revealHint } = useLevelRunner();
 
   return (
     <aside className={styles.panel} aria-label="Mission">
@@ -54,29 +40,9 @@ export default function MissionPanel() {
         ))}
       </ul>
 
-      {/* Geçici: Somia'nın KeywordSubmit penceresi gelince oradan da aynı submit() kullanılacak */}
-      <form className={styles.keywordForm} onSubmit={onSubmit}>
-        {feedback ? (
-          <p className={feedback.kind === "ok" ? styles.feedbackOk : styles.feedbackBad} role="status">
-            {feedback.text}
-          </p>
-        ) : null}
-        <input
-          className={styles.keywordInput}
-          value={answer}
-          onChange={(e) => {
-            setAnswer(e.target.value);
-            setFeedback(null);
-          }}
-          placeholder="Type the keyword"
-          aria-label="Keyword"
-          autoComplete="off"
-          spellCheck={false}
-        />
-        <button type="submit" className={styles.submit} disabled={!level}>
-          Submit keyword
-        </button>
-      </form>
+      <button type="button" className={styles.submit} disabled={!level} onClick={onSubmitClick}>
+        Submit keyword
+      </button>
     </aside>
   );
 }
