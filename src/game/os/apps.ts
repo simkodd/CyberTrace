@@ -2,18 +2,18 @@ export type AppId = "files" | "viewer" | "cipher" | "keyword" | "mail";
 
 export type AppInfo = {
   id: AppId;
+  component: string; // level JSON'undaki "apps" listesinde geçen ad
   label: string; // masaüstü ikonunun altındaki yazı
   title: string; // pencere ve görev çubuğu başlığı
   glyph: string; // ikon karesindeki işaret
-  unlockLevel: number; // bu seviyeden itibaren açılır
 };
 
 export const APPS: AppInfo[] = [
-  { id: "files", label: "Files", title: "File Explorer", glyph: "▤", unlockLevel: 1 },
-  { id: "viewer", label: "Viewer", title: "Text Viewer", glyph: "≡", unlockLevel: 1 },
-  { id: "cipher", label: "Cipher", title: "Cipher Tool", glyph: "#", unlockLevel: 1 },
-  { id: "keyword", label: "Keyword", title: "Submit Keyword", glyph: "*", unlockLevel: 1 },
-  { id: "mail", label: "Mail", title: "Mail", glyph: "@", unlockLevel: 2 },
+  { id: "files", component: "FileExplorer", label: "Files", title: "File Explorer", glyph: "▤" },
+  { id: "viewer", component: "TextViewer", label: "Viewer", title: "Text Viewer", glyph: "≡" },
+  { id: "cipher", component: "CipherTool", label: "Cipher", title: "Cipher Tool", glyph: "#" },
+  { id: "keyword", component: "KeywordSubmit", label: "Keyword", title: "Submit Keyword", glyph: "*" },
+  { id: "mail", component: "MailClient", label: "Mail", title: "Mail", glyph: "@" },
 ];
 
 export const appById = (id: AppId) => APPS.find((a) => a.id === id)!;
