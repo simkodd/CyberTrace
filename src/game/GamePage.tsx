@@ -3,6 +3,7 @@ import { LAST_LEVEL, useGame } from "./GameContext";
 import Desktop from "./os/Desktop";
 import Hud from "./os/Hud";
 import MissionPanel from "./os/MissionPanel";
+import NarrowNotice from "./os/NarrowNotice";
 import Taskbar from "./os/Taskbar";
 import Window from "./os/Window";
 import { useWindows } from "./os/Usewindows";
@@ -18,16 +19,28 @@ import LevelComplete, { type ScoreBreakdown } from "./apps/LevelComplete";
 import { calculateScore, checkKeyword, getLevel } from "./engine/levelRunner";
 import os from "./os/os.module.css";
 import styles from "./GamePage.module.css";
-
+// Ekran 1024 px'ten dar mı? Pencere boyutu değişince güncellenir.
+const NARROW_QUERY = "(max-width: 1023px)";
+function useIsNarrow() {
+  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW_QUERY).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(NARROW_QUERY);
+    const onChange = () => setNarrow(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return narrow;
+}
 /** /play: tarayıcıda çalışan sanal işletim sisteminin ana ekranı. */
 export default function GamePage() {
   const { state, dispatch } = useGame();
   const level = getLevel(state.currentLevel);
+    const narrow = useIsNarrow();
 
   // Sayfa açılınca oyunu başlat; süre akmaya başlar.
   useEffect(() => {
-    if (state.status === "idle") dispatch({ type: "START" });
-  }, [state.status, dispatch]);
+    if (!narrow && state.status === "idle") dispatch({ type: "START" });
+  }, [narrow, state.status, dispatch]);
 
   // Açık pencereler: Desktop, Taskbar ve pencereler aynı listeyi kullanır.
   const win = useWindows();
@@ -80,7 +93,12 @@ export default function GamePage() {
         return <p>{appById(id).title} — coming soon.</p>;
     }
   };
-
+    if (narrow)
+    return (
+      <div className={styles.screen}>
+        <NarrowNotice />
+      </div>
+    );
   return (
     <div className={styles.screen}>
       <header className={os.topbar}>
