@@ -1,7 +1,7 @@
 {
   "id": 1,
   "title": "Cryptography",
-  "mission": "An attacker left an encrypted note on the server. Decode it and find the keyword.",
+   "mission": "An attacker left an encrypted note on the server. Decode it and find the keyword. You can use any tool you want, even the web.",
   "files": [
     {
       "name": "intercepted.txt",
@@ -19,11 +19,12 @@
       "content": "Nov 02 03:11:58 srv01 sshd[2211]: Failed password for admin from 203.0.113.42 port 51122\nNov 02 03:12:04 srv01 sshd[2211]: Accepted password for admin from 203.0.113.42 port 51122\nNov 02 03:14:37 srv01 sshd[2211]: admin created file /tmp/intercepted.txt"
     }
   ],
-  "apps": ["FileExplorer", "TextViewer", "CipherTool", "KeywordSubmit"],
+    "apps": ["FileExplorer", "TextViewer", "KeywordSubmit"],
   "keyword": "FIREWALL",
-  "hints": [
-    "Text ending with \"=\" is often Base64. Try decoding it first.",
-    "The sticky note gives you the shift. How many levels does CyberTrace have?",
-    "Set the Caesar slider to 5 and read the message."
+    "hints": [
+    "Text ending with \"=\" is often Base64. Search for a Base64 decoder.",
+    "The decoded text is still scrambled. It looks like a Caesar cipher. The sticky note tells you the shift.",
+    "Shift every letter back by 5: F becomes A, G becomes B."
   ]
+  
 }

@@ -144,3 +144,27 @@
   font-size: 12px;
   color: #f87171;
 }
+.select,
+.numberInput {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--os-line);
+  background: var(--os-raised);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+}
+
+.select {
+  flex: 1;
+}
+
+.numberInput {
+  width: 72px;
+}
+
+.select:focus,
+.numberInput:focus {
+  outline: none;
+  border-color: var(--os-accent);
+}
