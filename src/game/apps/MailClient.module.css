@@ -1,0 +1,228 @@
+/* Renkler tokens.css'ten gelir; parantezdeki ikinci değer yedek renktir. */
+
+.client {
+  display: flex;
+  flex-direction: column;
+  min-height: 340px;
+  margin: -16px; /* Window gövdesinin iç boşluğunu kullan */
+  color: var(--color-text, #e5e7eb);
+  font-size: 14px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border, #1f2a37);
+}
+
+.toolbarTitle {
+  font-weight: 700;
+}
+
+.count {
+  color: var(--color-text-muted, #9ca3af);
+  font-size: 13px;
+}
+
+.empty {
+  padding: 24px 12px;
+  color: var(--color-text-muted, #9ca3af);
+}
+
+/* ---------- Liste ---------- */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+.row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 10px 140px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: none;
+  border-bottom: 1px solid var(--color-border, #1f2a37);
+  background: transparent;
+  color: var(--color-text-muted, #9ca3af);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--color-accent, #22d3ee);
+  outline-offset: -2px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.unread {
+  color: var(--color-text, #e5e7eb);
+}
+
+.unread .dot {
+  background: var(--color-accent, #22d3ee);
+}
+
+.unread .rowFrom,
+.unread .rowSubject {
+  font-weight: 700;
+}
+
+.rowFrom,
+.rowSubject {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rowDate {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Okuma paneli ---------- */
+
+.back,
+.headersBtn {
+  padding: 6px 10px;
+  border: 1px solid var(--color-border, #1f2a37);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text, #e5e7eb);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.back:hover,
+.headersBtn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.headersBtn[aria-pressed="true"] {
+  border-color: var(--color-accent, #22d3ee);
+  color: var(--color-accent, #22d3ee);
+}
+
+.back:focus-visible,
+.headersBtn:focus-visible,
+.link:focus-visible {
+  outline: 2px solid var(--color-accent, #22d3ee);
+  outline-offset: 2px;
+}
+
+.reader {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.subject {
+  margin: 0 0 10px;
+  font-size: 18px;
+  /* Konudaki büyük/küçük harfler değişmemeli: Level 2 keyword'ü onlarda gizli. */
+  text-transform: none;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--color-border, #1f2a37);
+}
+
+.metaName {
+  font-weight: 700;
+}
+
+.metaAddress {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 13px;
+  color: var(--color-accent, #22d3ee);
+}
+
+.metaDate {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--color-text-muted, #9ca3af);
+}
+
+.headers {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--color-bg, #0b0f14);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-muted, #9ca3af);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.body {
+  margin: 0 0 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.link {
+  color: var(--color-accent, #22d3ee);
+  text-decoration: underline;
+  word-break: break-all;
+  cursor: pointer;
+}
+
+.blocked {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: #fdb022;
+}
+
+.statusBar {
+  padding: 6px 12px;
+  border-top: 1px solid var(--color-border, #1f2a37);
+  background: var(--color-bg, #0b0f14);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  color: var(--color-text, #e5e7eb);
+  word-break: break-all;
+}
+
+.statusLabel {
+  color: #fdb022;
+}
+
+.statusHint {
+  color: var(--color-text-muted, #9ca3af);
+}
+
+/* Sadece ekran okuyucular için */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
