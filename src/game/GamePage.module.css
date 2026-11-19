@@ -8,13 +8,15 @@
   color: var(--white, #e6edf7);
   font-family: var(--font-sans);
   overflow: hidden;
-    /* Oyun ekranı renkleri (wireframe ile aynı) */
+   /* Oyun ekranı renkleri: vurgu ve yazı renkleri landing'den (tokens.css) gelir */
   --os-surface: #111a2b;
   --os-raised: #1a2436;
   --os-line: #1f2a3d;
+  --os-text: var(--white, #e6edf7);
   --os-muted: #8b98ad;
-  --os-accent: #22d3ee;
+  --os-accent: var(--cyan, #22d3ee);
   --os-accent-bg: #0f2a36;
+  --os-ink: var(--ink, #0b1220);
 }
 
 /* Masaüstü alanı: hafif camgöbeği ızgara */

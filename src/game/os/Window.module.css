@@ -1,6 +1,4 @@
-/* Renkler tokens.css'teki değişkenlerden gelir.
-   Parantezdeki ikinci değer, değişken bulunamazsa kullanılan yedek renktir.
-   tokens.css'teki gerçek değişken adlarıyla değiştirin. */
+/* Renkler GamePage.module.css'teki --os-* değişkenlerinden gelir. */
 
 .window {
   position: absolute;
@@ -8,16 +6,34 @@
   min-height: 240px;
   display: flex;
   flex-direction: column;
-  background: var(--color-surface, #0f1720);
-  border: 1px solid var(--color-border, #1f2a37);
+  background: var(--os-surface);
+  border: 1px solid var(--os-line);
   border-radius: 10px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
   overflow: hidden;
   cursor: auto;
+  animation: window-in 160ms ease-out;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Açılırken: hafifçe büyüyerek belirir. "scale" ayrı özellik olduğu için
+   sürükleme konumunu (left/top ya da transform) bozmaz. */
+@keyframes window-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
 }
 
 .active {
-  border-color: var(--color-accent, #4ade80);
+  border-color: var(--os-accent);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(46, 230, 246, 0.15);
 }
 
 .titleBar {
@@ -26,8 +42,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 8px 0 12px;
-  background: var(--color-surface-2, #111c27);
-  border-bottom: 1px solid var(--color-border, #1f2a37);
+  background: var(--os-raised);
+  border-bottom: 1px solid var(--os-line);
   cursor: grab;
   user-select: none;
   touch-action: none; /* dokunmatik ekranda sürüklerken sayfa kaymasın */
@@ -39,14 +55,14 @@
 
 .title {
   font-size: 13px;
-  color: var(--color-text-muted, #9ca3af);
+  color: var(--os-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .active .title {
-  color: var(--color-text, #e5e7eb);
+  color: var(--os-accent);
 }
 
 .controls {
@@ -60,15 +76,16 @@
   border: none;
   border-radius: 6px;
   background: transparent;
-  color: var(--color-text-muted, #9ca3af);
+  color: var(--os-muted);
   font-size: 16px;
   line-height: 1;
   cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .control:hover {
   background: rgba(255, 255, 255, 0.08);
-  color: var(--color-text, #e5e7eb);
+  color: var(--os-text);
 }
 
 .close:hover {
@@ -77,13 +94,19 @@
 }
 
 .control:focus-visible {
-  outline: 2px solid var(--color-accent, #4ade80);
+  outline: 2px solid var(--os-accent);
   outline-offset: 1px;
 }
 
 .body {
   flex: 1;
   padding: 16px;
-  color: var(--color-text, #e5e7eb);
+  color: var(--os-text);
   overflow: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window {
+    animation: none;
+  }
 }
