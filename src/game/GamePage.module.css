@@ -21,8 +21,7 @@
 .desktop {
   position: relative;
   flex: 1;
-  background-image:
-    linear-gradient(rgba(34, 211, 238, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
-  background-size: 32px 32px;
+    background:
+    url("./network-bg.svg") center / cover no-repeat,
+    radial-gradient(ellipse 70% 70% at 40% 40%, #0a1a28 0%, #050a12 75%);
 }
