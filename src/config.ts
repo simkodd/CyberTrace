@@ -19,12 +19,12 @@ export type Range = readonly [number, number];
 export type Timing = { enter?: Range; exit?: Range };
 
 export const TIMING = {
-  // in scroll progress 0…1
+  // in scroll progress 0…1 — snapped to the level rail (LEVELS_START 0.13, 5 levels × 0.174)
   intro: { exit: [0.05, 0.13] },
-  hero: { enter: [0.15, 0.23], exit: [0.32, 0.4] },
-  mid: { enter: [0.46, 0.53], exit: [0.64, 0.72] },
-  cards: { enter: [0.8, 0.86] },
-  final: { enter: [0.85, 0.92] },
+  hero: { enter: [0.14, 0.2], exit: [0.25, 0.3] },   // 01: 0.130–0.304
+  mid: { enter: [0.49, 0.55], exit: [0.6, 0.65] },   // 03: 0.478–0.652
+  cards: { enter: [0.66, 0.72] },                    // 04 → sona kadar
+  final: { enter: [0.83, 0.89] },                    // 05: 0.826–1.000
 } as const satisfies Record<string, Timing>;
 
 export const ENTER_RISE = 24,
