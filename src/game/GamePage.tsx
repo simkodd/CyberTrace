@@ -11,6 +11,9 @@ import FileExplorer from "./apps/FileExplorer";
 import TextViewer from "./apps/TextViewer";
 import CipherTool from "./apps/CipherTool";
 import KeywordSubmit from "./apps/KeywordSubmit";
+
+import MailClient, { type Email } from "./apps/MailClient";
+
 import LevelComplete, { type ScoreBreakdown } from "./apps/LevelComplete";
 import { calculateScore, checkKeyword, getLevel } from "./engine/levelRunner";
 import os from "./os/os.module.css";
@@ -50,6 +53,10 @@ export default function GamePage() {
         return <TextViewer fileName={openFile} />;
       case "cipher":
         return <CipherTool />;
+
+      case "mail":
+        return <MailClient key={level?.id} emails={(level?.emails ?? []) as Email[]} />;
+
       case "keyword":
         if (!level) return <p>No keyword needed yet.</p>;
         return (
