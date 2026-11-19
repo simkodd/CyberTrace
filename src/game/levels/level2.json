@@ -1,0 +1,76 @@
+{
+  "id": 2,
+  "title": "Phishing",
+  "mission": "The attacker is targeting employees now. Find the phishing emails and uncover the hidden keyword.",
+  "files": [],
+  "emails": [
+    {
+      "id": "m1",
+      "from": "IT Support <it-support@corp-examp1e.test>",
+      "subject": "Your account will be susPended - act witHin 24 hours",
+      "date": "2026-11-02 09:14",
+      "body": "Dear employee,\n\nWe detected unusual activity on your account. To avoid permanent suspension, you must verify your password within 24 hours.\n\nClick the link below and sign in now. If you do not act today, all your files will be deleted.\n\nIT Support Team",
+      "link": { "text": "https://portal.corp.example.com/login", "href": "https://portal-corp-examp1e.test/login" },
+      "headers": "Return-Path: <bounce@corp-examp1e.test>\nReceived: from mail.corp-examp1e.test (198.51.100.23)\nReply-To: it-helpdesk@corp-examp1e.test",
+      "isPhishing": true,
+      "clues": ["domain", "urgency", "link", "headers"]
+    },
+    {
+      "id": "m2",
+      "from": "HR <hr@corp.example.com>",
+      "subject": "Cafeteria menu for this week",
+      "date": "2026-11-02 10:02",
+      "body": "Hi everyone,\n\nThis week's cafeteria menu is on the notice board next to the elevators. Friday is pizza day.\n\nHave a great week,\nHR",
+      "headers": "Return-Path: <hr@corp.example.com>\nReceived: from mail.corp.example.com (10.0.0.5)",
+      "isPhishing": false
+    },
+    {
+      "id": "m3",
+      "from": "Payroll Team <payroll@corp.example.com.verify-now.test>",
+      "subject": "Payroll update: confIrm your bank detailS today",
+      "date": "2026-11-02 11:30",
+      "body": "Hello,\n\nDue to a system update, your salary for this month is on hold. Confirm your bank account number and card PIN today so we can release your payment.\n\nPayroll Team",
+      "link": { "text": "https://payroll.corp.example.com", "href": "https://corp.example.com.verify-now.test/bank" },
+      "headers": "Return-Path: <noreply@verify-now.test>\nReceived: from verify-now.test (203.0.113.77)",
+      "isPhishing": true,
+      "clues": ["domain", "urgency", "link", "headers"]
+    },
+    {
+      "id": "m4",
+      "from": "IT Support <it-support@corp.example.com>",
+      "subject": "Planned maintenance on Saturday",
+      "date": "2026-11-02 13:45",
+      "body": "Hi all,\n\nThe email server will be offline on Saturday from 02:00 to 04:00 for planned maintenance. You don't need to do anything. We will never ask for your password by email.\n\nYou can follow the status here.\n\nIT Support",
+      "link": { "text": "https://status.corp.example.com", "href": "https://status.corp.example.com" },
+      "headers": "Return-Path: <it-support@corp.example.com>\nReceived: from mail.corp.example.com (10.0.0.5)",
+      "isPhishing": false
+    },
+    {
+      "id": "m5",
+      "from": "Your Manager <manager.share@example.org>",
+      "subject": "Shared file from your manager - cHeck before 5 pm",
+      "date": "2026-11-02 15:20",
+      "body": "Hi,\n\nI shared the Q3 report with you. Please open it and sign in with your work account before 5 pm, it's urgent.\n\nSent from my phone",
+      "link": { "text": "https://files.corp.example.com/q3-report", "href": "https://share-files.test/q3-report.html" },
+      "headers": "Return-Path: <manager.share@example.org>\nReceived: from mx.example.org (192.0.2.15)",
+      "isPhishing": true,
+      "clues": ["domain", "urgency", "link"]
+    },
+    {
+      "id": "m6",
+      "from": "Seda Y. <seda.y@corp.example.com>",
+      "subject": "Notes from today's meeting",
+      "date": "2026-11-02 16:05",
+      "body": "Hi team,\n\nThanks for joining. Short summary:\n- Security training starts next Monday.\n- Report suspicious emails to the IT desk.\n\nSee you tomorrow,\nSeda",
+      "headers": "Return-Path: <seda.y@corp.example.com>\nReceived: from mail.corp.example.com (10.0.0.5)",
+      "isPhishing": false
+    }
+  ],
+  "apps": ["MailClient", "KeywordSubmit"],
+  "keyword": "PHISH",
+  "hints": [
+    "Check who really sent each email. Look closely at the domain.",
+    "Hover over links. Check the differences.",
+    "In the phishing subjects, look for capital letters in the middle of words."
+  ]
+}
