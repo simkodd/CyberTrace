@@ -28,11 +28,16 @@ function Highlight({ text, query }: { text: string; query: string }) {
 }
 
 /** Seviyedeki .log dosyalarını satır numarasıyla gösterir; arama kutusuyla filtreler. */
-export default function LogViewer() {
+type Props = {
+  /** Gösterilecek log dosyasının adı (File Explorer'dan ya da listeden seçilir). */
+  selected: string | null;
+  onSelect: (name: string) => void;
+};
+
+export default function LogViewer({ selected, onSelect }: Props) {
   const { level } = useLevelRunner();
   const logs = (level?.files ?? []).filter((f) => f.name.endsWith(".log"));
 
-  const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState("");
 
   const file = logs.find((f) => f.name === selected) ?? logs[0];
@@ -61,8 +66,8 @@ export default function LogViewer() {
         <select
           className={styles.select}
           value={file.name}
-          onChange={(e) => setSelected(e.target.value)}
-          aria-label="Log file"
+          onChange={(e) => onSelect(e.target.value)}
+                    aria-label="Log file"
         >
           {logs.map((f) => (
             <option key={f.name} value={f.name}>
