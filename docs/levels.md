@@ -140,3 +140,46 @@ Kural: sahte e-postaların konu satırlarında **kelimenin başında olmayan** b
 - [x] Cipher Tool kaydırıcısı çözme yönünde çalışır: 5'e gelince metin okunur.
 - [x] Level 2'de işaretleme yok, sadece keyword girilir.
 - [x] `apps` adları bileşen adlarıyla aynı.
+
+
+
+## 5. Level 3 — Log Analysis
+
+**Senaryo (paragraf):**
+Oltalama saldırısı fark edildi ama saldırgan başka bir yol buldu. Gece 02:40 ile 02:50 arasında srv01 sunucusunda olağandışı SSH hareketleri var. İzleme ekibi bir olay kaydı (ticket) açtı ve sunucunun `auth.log` dosyasını oyuncuya verdi. Logda hem normal çalışan girişleri hem de saldırganın denemeleri karışık hâlde duruyor. Oyuncu, aynı IP adresinden art arda gelen başarısız girişleri (brute-force), bunların ardından gelen tek başarılı girişi ve saldırganın sonra yaptıklarını bulmalı. Bu seviye, log satırlarını okumayı, gürültüyü ayıklamayı ve brute-force kalıbını tanımayı öğretir.
+
+**Mission metni (oyunda):**
+`The attacker found another way in. Read the server logs and find which account was taken over.`
+
+**Keyword: `DEPLOY`**
+
+**Dosyalar:**
+
+| Dosya | Amaç |
+|---|---|
+| `incident-ticket.txt` | Görevi anlatır; seda ve somia'nın ofis ağından (10.0.0.x) giriş yaptığını söyler (yanıltıcıları elemek için). |
+| `auth.log` | 33 satır SSH ve sistem logu. |
+
+**auth.log içindeki kişiler:**
+
+| IP | Ne yapıyor | Rolü |
+|---|---|---|
+| 10.0.0.15 | seda, anahtarla giriş yapıyor | Normal (ofis) |
+| 10.0.0.22 | somia 1 kez yanlış, sonra doğru şifre | Normal (yazım hatası), çeldirici |
+| 192.0.2.50 | root için 3 deneme, sonra vazgeçiyor | Tarayıcı, başarısız; çeldirici |
+| **198.51.100.77** | **16 başarısız deneme** (admin, test, oracle, guest, root, ubuntu, deploy) → **Accepted password for deploy** → sudo ile `/etc/shadow` okuyor, `support2` adında yeni kullanıcı açıyor | **Saldırgan** |
+
+**Çözüm yolu (kodla doğrulandı):**
+1. `incident-ticket.txt` okunur: "hangi hesap ele geçirildi?"
+2. `auth.log` açılır; aynı IP'den çok sayıda `Failed password` satırı fark edilir → 198.51.100.77 (16 kez).
+3. Bu IP'ye filtrelenir; başarısızlıkların ardından `Accepted password for deploy` görülür.
+4. Keyword: **`DEPLOY`**
+
+**İpuçları:**
+1. `Look for an IP address that fails to log in again and again.`
+2. `Filter the log by that IP address. What happens after all the failures?`
+3. `The keyword is the username in the "Accepted password" line from the attacker's IP.`
+
+**Jüriye anlatılacak fikir:** Tek bir başarısız giriş normaldir (somia). Başarısız denemeler ve sonra vazgeçmek bir taramadır (192.0.2.50). Aynı IP'den çok sayıda başarısız deneme ve **ardından bir başarı**, bir brute-force saldırısının işe yaradığını gösterir. Bundan sonraki `sudo` satırları da saldırganın yetki aldığını ve kalıcılık için yeni bir hesap açtığını gösterir.
+
+**IP adresleri:** 198.51.100.x, 192.0.2.x ve 203.0.113.x belgeleme için ayrılmış aralıklardır; 10.0.0.x özel (iç) ağdır. Hiçbiri gerçek bir kişiye ait değildir.

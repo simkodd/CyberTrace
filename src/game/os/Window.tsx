@@ -49,8 +49,13 @@ export default function Window({ win, active, onClose, onMinimize, onFocus, onMo
   return (
     <section
       className={`${styles.window} ${active ? styles.active : ""}`}
-      style={{ left: win.x, top: win.y, zIndex: win.z }}
-      role="dialog"
+      style={{
+        left: win.x,
+        top: win.y,
+        zIndex: win.z,
+        // Pencere masaüstünün altından taşmasın; fazlası içeride kaydırılır.
+        maxHeight: `calc(100% - ${Math.max(0, win.y) + 16}px)`,
+      }}      role="dialog"
       aria-label={win.title}
       onPointerDown={() => onFocus(win.id)}
     >

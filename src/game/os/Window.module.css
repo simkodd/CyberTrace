@@ -3,7 +3,7 @@
 .window {
   position: absolute;
   width: min(560px, 90vw);
-  min-height: 240px;
+  min-height: 160px;
   display: flex;
   flex-direction: column;
   background: var(--os-surface);
@@ -100,6 +100,7 @@
 
 .body {
   flex: 1;
+  min-height: 0; /* içerik uzunsa pencereyi uzatmak yerine içeride kaydır */
   padding: 16px;
   color: var(--os-text);
   overflow: auto;
