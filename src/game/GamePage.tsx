@@ -12,6 +12,7 @@ import FileExplorer from "./apps/FileExplorer";
 import TextViewer from "./apps/TextViewer";
 import CipherTool from "./apps/CipherTool";
 import LogViewer from "./apps/LogViewer";
+import WebBrowser from "./apps/WebBrowser";
 import KeywordSubmit from "./apps/KeywordSubmit";
 
 import MailClient, { type Email } from "./apps/MailClient";
@@ -74,8 +75,10 @@ export default function GamePage() {
         return <FileExplorer onOpenFile={openFileInViewer} />;
       case "viewer":
         return <TextViewer fileName={openFile} />;
-            case "logs":
+      case "logs":
         return <LogViewer key={level?.id} selected={openLog} onSelect={setOpenLog} />;
+      case "browser":
+        return <WebBrowser key={level?.id} site={level?.site} />;
       case "cipher":
         return <CipherTool />;
 
