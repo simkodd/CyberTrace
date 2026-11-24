@@ -1,0 +1,89 @@
+{
+  "id": 4,
+  "title": "Vulnerabilities",
+  "mission": "With the deploy account, the attacker also logged in to the company document portal. Find out which confidential project they stole.",
+  "files": [
+    {
+      "name": "incident-ticket.txt",
+      "type": "text",
+      "content": "INCIDENT #0312 - priority CRITICAL\nOpened: Nov 05 03:20 by the security team\n\nAfter taking over the deploy account (see #0311), the attacker 198.51.100.77\nalso logged in to the document portal (portal.corp.example.com).\nThe portal log shows them browsing many documents.\n\nTask: find out which confidential document they stole.\nSubmit the codename of that project as the keyword.\n\nYou are logged in to the portal as: intern"
+    },
+    {
+      "name": "access.log",
+      "type": "text",
+      "content": "10.0.0.5 - - [05/Nov/2026:02:40:00 +0000] \"GET /health HTTP/1.1\" 200 2\n10.0.0.15 - seda [05/Nov/2026:02:41:12 +0000] \"GET /docs?id=1003 HTTP/1.1\" 200 845\n10.0.0.15 - seda [05/Nov/2026:02:41:30 +0000] \"GET /docs?id=1004 HTTP/1.1\" 200 790\n10.0.0.15 - seda [05/Nov/2026:02:41:31 +0000] \"GET /favicon.ico HTTP/1.1\" 200 318\n10.0.0.5 - - [05/Nov/2026:02:45:00 +0000] \"GET /health HTTP/1.1\" 200 2\n10.0.0.22 - somia [05/Nov/2026:02:46:40 +0000] \"GET /docs?id=1009 HTTP/1.1\" 200 812\n10.0.0.5 - - [05/Nov/2026:02:50:00 +0000] \"GET /health HTTP/1.1\" 200 2\n198.51.100.77 - - [05/Nov/2026:02:51:02 +0000] \"POST /login HTTP/1.1\" 302 0\n198.51.100.77 - deploy [05/Nov/2026:02:51:05 +0000] \"GET /docs?id=1001 HTTP/1.1\" 200 802\n198.51.100.77 - deploy [05/Nov/2026:02:51:08 +0000] \"GET /docs?id=1002 HTTP/1.1\" 200 798\n198.51.100.77 - deploy [05/Nov/2026:02:51:11 +0000] \"GET /docs?id=1003 HTTP/1.1\" 200 845\n198.51.100.77 - deploy [05/Nov/2026:02:51:14 +0000] \"GET /docs?id=1004 HTTP/1.1\" 200 790\n198.51.100.77 - deploy [05/Nov/2026:02:51:17 +0000] \"GET /docs?id=1005 HTTP/1.1\" 200 821\n198.51.100.77 - deploy [05/Nov/2026:02:51:20 +0000] \"GET /docs?id=1006 HTTP/1.1\" 200 776\n198.51.100.77 - deploy [05/Nov/2026:02:51:23 +0000] \"GET /docs?id=1007 HTTP/1.1\" 200 4930\n198.51.100.77 - deploy [05/Nov/2026:02:51:26 +0000] \"GET /docs/download?id=1007 HTTP/1.1\" 200 4930\n198.51.100.77 - deploy [05/Nov/2026:02:51:40 +0000] \"GET /docs?id=1008 HTTP/1.1\" 200 830\n198.51.100.77 - deploy [05/Nov/2026:02:51:43 +0000] \"GET /docs?id=1009 HTTP/1.1\" 200 812\n198.51.100.77 - deploy [05/Nov/2026:02:51:46 +0000] \"GET /docs?id=1010 HTTP/1.1\" 200 805\n198.51.100.77 - deploy [05/Nov/2026:02:51:49 +0000] \"GET /docs?id=1011 HTTP/1.1\" 404 153\n198.51.100.77 - deploy [05/Nov/2026:02:51:52 +0000] \"GET /docs?id=1012 HTTP/1.1\" 200 799\n10.0.0.5 - - [05/Nov/2026:02:55:00 +0000] \"GET /health HTTP/1.1\" 200 2\n198.51.100.77 - deploy [05/Nov/2026:02:56:10 +0000] \"GET /logout HTTP/1.1\" 302 0\n10.0.0.5 - - [05/Nov/2026:03:00:00 +0000] \"GET /health HTTP/1.1\" 200 2"
+    }
+  ],
+  "site": {
+    "home": "portal.corp.example.com/docs?id=1042",
+    "pages": {
+      "portal.corp.example.com/docs?id=1042": {
+        "title": "Document #1042 · Intern onboarding",
+        "body": [
+          "Owner: intern",
+          "Welcome to CyberTrace Corp.! This portal stores all company documents.",
+          "Every new document gets the next id number, so your documents are easy to find."
+        ],
+        "source": "<!DOCTYPE html>\n<html>\n<head><title>Document #1042</title></head>\n<body>\n  <!-- TODO (dev): check that the logged-in user owns this document before showing it -->\n  <h1>Intern onboarding</h1>\n  <p>Owner: intern</p>\n  <p>Welcome to CyberTrace Corp.!</p>\n</body>\n</html>"
+      },
+      "portal.corp.example.com/docs?id=1001": {
+        "title": "Document #1001 · Holiday calendar 2026",
+        "body": ["Owner: hr", "Public holidays and office closing days for 2026."]
+      },
+      "portal.corp.example.com/docs?id=1002": {
+        "title": "Document #1002 · VPN setup guide",
+        "body": ["Owner: it-support", "How to connect to the office network from home."]
+      },
+      "portal.corp.example.com/docs?id=1003": {
+        "title": "Document #1003 · Q3 sales summary",
+        "body": ["Owner: sales", "Short summary of the third quarter. Details are in the sales folder."]
+      },
+      "portal.corp.example.com/docs?id=1004": {
+        "title": "Document #1004 · Office floor plan",
+        "body": ["Owner: facilities", "Meeting rooms are on the 2nd floor, the kitchen is on the 1st floor."]
+      },
+      "portal.corp.example.com/docs?id=1005": {
+        "title": "Document #1005 · Printer troubleshooting",
+        "body": ["Owner: it-support", "Turn it off and on again. If that doesn't work, call the IT desk."]
+      },
+      "portal.corp.example.com/docs?id=1006": {
+        "title": "Document #1006 · Expense policy",
+        "body": ["Owner: finance", "Keep your receipts and submit expenses before the 5th of each month."]
+      },
+      "portal.corp.example.com/docs?id=1007": {
+        "title": "Document #1007 · CONFIDENTIAL",
+        "body": [
+          "Owner: cto",
+          "Leadership team only. Do not share.",
+          "Codename: NIGHTOWL",
+          "Our new intrusion detection product. Planned launch: Q1 2027.",
+          "Attachment: nightowl-customers.xlsx (42 customers)"
+        ],
+        "source": "<!DOCTYPE html>\n<html>\n<head><title>Document #1007</title></head>\n<body>\n  <!-- TODO (dev): check that the logged-in user owns this document before showing it -->\n  <h1>CONFIDENTIAL</h1>\n  <p>Owner: cto</p>\n  <p>Codename: NIGHTOWL</p>\n  <a href=/docs/download?id=1007>nightowl-customers.xlsx</a>\n</body>\n</html>"
+      },
+      "portal.corp.example.com/docs?id=1008": {
+        "title": "Document #1008 · Team lunch schedule",
+        "body": ["Owner: hr", "Team lunches are on the last Friday of every month."]
+      },
+      "portal.corp.example.com/docs?id=1009": {
+        "title": "Document #1009 · Security training slides",
+        "body": ["Owner: somia", "Never reuse passwords. Report suspicious emails to the IT desk."]
+      },
+      "portal.corp.example.com/docs?id=1010": {
+        "title": "Document #1010 · Parking rules",
+        "body": ["Owner: facilities", "Visitor parking is next to the main entrance."]
+      },
+      "portal.corp.example.com/docs?id=1012": {
+        "title": "Document #1012 · Meeting room booking",
+        "body": ["Owner: facilities", "Book meeting rooms in the shared calendar at least one day ahead."]
+      }
+    }
+  },
+  "apps": ["FileExplorer", "TextViewer", "LogViewer", "WebBrowser", "KeywordSubmit"],
+  "keyword": "NIGHTOWL",
+  "hints": [
+    "Open access.log in Logs and search for the attacker's IP address from the ticket.",
+    "One document was much bigger than the others, and the attacker downloaded it. Note its id.",
+    "Open the Web Browser and change id=1042 in the address bar to that id."
+  ]
+}

@@ -17,13 +17,24 @@ export type LevelEmail = {
   isPhishing: boolean;
   clues?: string[];
 };
+// Level 4: sahte web portalının sayfaları (WebBrowser uygulaması kullanır)
+export type SitePage = {
+  title: string;
+  body: string[]; // düz metin paragrafları (HTML çalıştırılmaz)
+  source?: string; // "View source"da görünen sahte HTML
+};
 
+export type LevelSite = {
+  home: string; // tarayıcının açılış adresi
+  pages: Record<string, SitePage>; // adres → sayfa; listede olmayan adres 404
+};
 export type LevelData = {
   id: number;
   title: string;
   mission: string;
   files: LevelFile[];
   emails?: LevelEmail[];
+    site?: LevelSite;
   apps: string[];
   keyword: string;
   hints: string[];
