@@ -23,8 +23,8 @@ export type GameState = {
   status: GameStatus;
 };
 
-// Vize'de 2 seviye var. Final'de 5 yapılacak.
-export const LAST_LEVEL = 2;
+// Şu an 3 seviye var. Final'de 5 yapılacak.
+export const LAST_LEVEL = 3;
 
 export const initialState: GameState = {
   currentLevel: 1,

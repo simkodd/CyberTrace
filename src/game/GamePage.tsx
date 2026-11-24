@@ -16,6 +16,7 @@ import KeywordSubmit from "./apps/KeywordSubmit";
 import MailClient, { type Email } from "./apps/MailClient";
 
 import LevelComplete, { type ScoreBreakdown } from "./apps/LevelComplete";
+import GameComplete from "./apps/GameComplete";
 import { calculateScore, checkKeyword, getLevel } from "./engine/levelRunner";
 import os from "./os/os.module.css";
 import styles from "./GamePage.module.css";
@@ -138,6 +139,14 @@ export default function GamePage() {
             dispatch({ type: "COMPLETE_LEVEL", points: completed.total });
             setCompleted(null);
           }}
+        />
+      ) : null}
+            {state.status === "complete" && !completed ? (
+        <GameComplete
+          score={state.score}
+          completedLevels={state.completedLevels.length}
+          totalLevels={5}
+          onPlayAgain={() => dispatch({ type: "RESET" })}
         />
       ) : null}
     </div>
