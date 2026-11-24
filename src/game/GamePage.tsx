@@ -49,9 +49,17 @@ export default function GamePage() {
   const openApp = (id: AppId) => win.open(id, appById(id).title);
   const openApps = win.windows.map((w) => w.id as AppId);
 
-  // Text Viewer'da açık olan dosya (File Explorer'dan seçilir).
+    // Text Viewer'da ve Log Viewer'da açık olan dosyalar (File Explorer'dan seçilir).
   const [openFile, setOpenFile] = useState<string | null>(null);
+  const [openLog, setOpenLog] = useState<string | null>(null);
+
+  // .log dosyaları, bu seviyede Log Viewer varsa orada; diğerleri Text Viewer'da açılır.
   const openFileInViewer = (name: string) => {
+    if (name.endsWith(".log") && level?.apps.includes("LogViewer")) {
+      setOpenLog(name);
+      openApp("logs");
+      return;
+    }
     setOpenFile(name);
     openApp("viewer");
   };
@@ -66,8 +74,8 @@ export default function GamePage() {
         return <FileExplorer onOpenFile={openFileInViewer} />;
       case "viewer":
         return <TextViewer fileName={openFile} />;
-       case "logs":
-        return <LogViewer />;
+            case "logs":
+        return <LogViewer key={level?.id} selected={openLog} onSelect={setOpenLog} />;
       case "cipher":
         return <CipherTool />;
 
