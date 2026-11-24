@@ -135,7 +135,54 @@ Kural: sahte e-postaların konu satırlarında **kelimenin başında olmayan** b
 3. `In the phishing subjects, look for capital letters in the middle of words.`
 
 ---
+---
 
+## Level 4 — Vulnerabilities
+
+**Senaryo (paragraf):**
+Level 3'te `deploy` hesabını ele geçiren saldırgan (198.51.100.77) aynı kullanıcı adı ve şifreyle şirketin belge portalına da (portal.corp.example.com) giriş yaptı. Portalda ciddi bir hata var: bir belgeyi açan kişinin o belgenin sahibi olup olmadığı kontrol edilmiyor. Adres çubuğundaki `id` sayısını değiştiren herkes başkasının belgesini görebiliyor (IDOR — Insecure Direct Object Reference, OWASP "Broken Access Control"). Saldırgan belgeleri sırayla taradı ve gizli bir proje belgesini indirdi. Oyuncu, portal loglarını ve tarayıcıyı kullanarak hangi belgenin çalındığını bulur. Bu seviye, URL parametrelerini, erişim kontrolünü ve log ile uygulamayı ilişkilendirmeyi öğretir.
+
+**Mission metni (oyunda):**
+`With the deploy account, the attacker also logged in to the company document portal. Find out which confidential project they stole.`
+
+**Uygulamalar:** FileExplorer, TextViewer, LogViewer, WebBrowser (yeni), KeywordSubmit
+
+**Dosyalar:**
+
+| Dosya | Amaç |
+|---|---|
+| `incident-ticket.txt` | Görev: saldırgan IP'si, portal adresi, "çalınan projenin kod adını gir", oyuncu `intern` olarak giriş yapmış |
+| `access.log` | Portal logu: normal trafik + saldırganın `docs?id=1001…1012` taraması; 1007'nin yanıtı çok büyük (4930 bayt) ve hemen ardından `download` var; 1011 → 404 |
+
+**Web portalı (`site`):**
+- Açılış adresi: `portal.corp.example.com/docs?id=1042` (oyuncunun kendi belgesi, "Intern onboarding")
+- 1001–1012 arası belgeler (1011 hariç): sıradan şirket belgeleri
+- **1007: CONFIDENTIAL — Codename: NIGHTOWL** (sahibi: cto)
+- 1042 ve 1007'nin "View source"unda geliştirici notu: `<!-- TODO (dev): check that the logged-in user owns this document before showing it -->`
+
+**Çözüm yolu:**
+1. Bileti oku → saldırgan IP'si 198.51.100.77, aranan şey çalınan projenin kod adı.
+2. Logs → `access.log` → IP'yi ara → belgeleri sırayla taradığını gör.
+3. Büyük yanıtı (4930) ve `download?id=1007` satırını fark et.
+4. WebBrowser → adres çubuğunda `id=1042`'yi `id=1007` yap → gizli belge açılır.
+5. Keyword: **`NIGHTOWL`**
+6. (Bonus) View source → zafiyetin kendisi: sahiplik kontrolü yapılmıyor.
+
+**İpuçları:**
+1. `Open access.log in Logs and search for the attacker's IP address from the ticket.`
+2. `One document was much bigger than the others, and the attacker downloaded it. Note its id.`
+3. `Open the Web Browser and change id=1042 in the address bar to that id.`
+
+**WebBrowser için (Somia):**
+- `level.site.home` ile açılır; `level.site.pages[adres]` sayfayı verir (`title`, `body[]`, isteğe bağlı `source`).
+- Adres karşılaştırırken başındaki `https://` / `http://` ve sondaki `/` yok sayılsın.
+- Listede olmayan adres → 404 sayfası.
+- `source` yoksa başlık ve paragraflardan basit bir HTML üretilsin.
+- `body` düz metin; gerçek HTML çalıştırılmaz.
+- Tipler `levelRunner.ts`'te: `SitePage`, `LevelSite`, `LevelData.site`.
+- `GameContext.tsx`'te `LAST_LEVEL` → 4.
+
+**Level 5 bağlantısı:** Final seviyesinde oyuncu ağ trafiğinde aynı IP'nin `nightowl-customers.xlsx` dosyasını dışarı nereye gönderdiğini bulur.
 ## 4. Kararlar (3 Kasım)
 - [x] Cipher Tool kaydırıcısı çözme yönünde çalışır: 5'e gelince metin okunur.
 - [x] Level 2'de işaretleme yok, sadece keyword girilir.
