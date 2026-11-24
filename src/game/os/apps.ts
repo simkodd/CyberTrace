@@ -1,4 +1,4 @@
-export type AppId = "files" | "viewer" | "cipher" | "keyword" | "mail";
+export type AppId = "files" | "viewer"| "logs"  | "cipher" | "keyword" | "mail";
 
 export type AppInfo = {
   id: AppId;
@@ -11,6 +11,7 @@ export type AppInfo = {
 export const APPS: AppInfo[] = [
   { id: "files", component: "FileExplorer", label: "Files", title: "File Explorer", glyph: "▤" },
   { id: "viewer", component: "TextViewer", label: "Viewer", title: "Text Viewer", glyph: "≡" },
+  { id: "logs", component: "LogViewer", label: "Logs", title: "Log Viewer", glyph: ">_" },
   { id: "cipher", component: "CipherTool", label: "Cipher", title: "Cipher Tool", glyph: "#" },
   { id: "keyword", component: "KeywordSubmit", label: "Keyword", title: "Submit Keyword", glyph: "*" },
   { id: "mail", component: "MailClient", label: "Mail", title: "Mail", glyph: "@" },

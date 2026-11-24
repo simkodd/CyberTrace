@@ -168,3 +168,65 @@
   outline: none;
   border-color: var(--os-accent);
 }
+/* ---------- Log Viewer ---------- */
+.searchInput {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--os-line);
+  background: var(--os-raised);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: var(--os-accent);
+}
+
+.logBox {
+  max-height: 320px;
+  overflow: auto;
+  padding: 8px 0;
+  border-radius: 6px;
+  background: var(--os-raised);
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  line-height: 1.7;
+  user-select: text;
+    scrollbar-width: thin;
+  scrollbar-color: var(--os-line) transparent;
+}
+
+.logLine {
+  display: flex;
+  gap: 12px;
+  padding: 0 12px;
+}
+
+.logLine:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lineNo {
+  flex: none;
+  min-width: 2.5em;
+  text-align: right;
+  color: var(--os-muted);
+  opacity: 0.6;
+  user-select: none;
+}
+
+.lineText {
+  flex: 1;
+  min-width: 0;
+  color: var(--os-text);
+  white-space: pre-wrap; /* uzun satır pencereye sığmazsa alt satıra geçer */
+  overflow-wrap: anywhere;
+}
+.match {
+  background: rgba(46, 230, 246, 0.25);
+  color: var(--os-accent);
+  border-radius: 2px;
+}
