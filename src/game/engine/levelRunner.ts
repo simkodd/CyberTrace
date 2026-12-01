@@ -62,6 +62,7 @@ export type LevelData = {
     site?: LevelSite;
       packets?: Packet[];
   network?: LevelNetwork;
+    finalMessage?: string; // son seviyede, oyunu kapatan metin
   apps: string[];
   keyword: string;
   hints: string[];

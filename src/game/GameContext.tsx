@@ -12,7 +12,14 @@ import {
 /* ------------------------------------------------------------------ */
 
 export type GameStatus = "idle" | "playing" | "complete";
-
+// Bir seviyenin sonucu (oyun sonu ekranındaki döküm için)
+export type LevelResult = {
+  level: number;
+  points: number;
+  time: number; // saniye
+  hintsUsed: number;
+  wrongAnswers: number;
+};
 export type GameState = {
   currentLevel: number; // 1..LAST_LEVEL
   score: number; // toplam puan
@@ -20,6 +27,7 @@ export type GameState = {
   completedLevels: number[];
   hintsUsed: number; // bu seviyede kullanılan ipucu
   wrongAnswers: number; // bu seviyedeki yanlış keyword sayısı
+    levelResults: LevelResult[];
   status: GameStatus;
 };
 
@@ -33,6 +41,7 @@ export const initialState: GameState = {
   completedLevels: [],
   hintsUsed: 0,
   wrongAnswers: 0,
+    levelResults: [],
   status: "idle",
 };
 
@@ -46,7 +55,7 @@ export type GameAction =
   | { type: "USE_HINT" }
   | { type: "WRONG_ANSWER" }
   // points: bu seviyenin puanı. 6 Kasım'da levelRunner hesaplayacak.
-  | { type: "COMPLETE_LEVEL"; points: number }
+   | { type: "COMPLETE_LEVEL"; points: number; time?: number }
   | { type: "RESET" };
 
 /* ------------------------------------------------------------------ */
@@ -72,13 +81,24 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       if (state.status !== "playing") return state;
       return { ...state, wrongAnswers: state.wrongAnswers + 1 };
 
-    case "COMPLETE_LEVEL": {
+       case "COMPLETE_LEVEL": {
       if (state.status !== "playing") return state;
       const isLast = state.currentLevel >= LAST_LEVEL;
+      const points = Math.max(0, action.points);
       return {
         ...state,
-        score: state.score + Math.max(0, action.points),
+        score: state.score + points,
         completedLevels: [...state.completedLevels, state.currentLevel],
+        levelResults: [
+          ...state.levelResults,
+          {
+            level: state.currentLevel,
+            points,
+            time: action.time ?? state.timeElapsed,
+            hintsUsed: state.hintsUsed,
+            wrongAnswers: state.wrongAnswers,
+          },
+        ],
         currentLevel: isLast ? state.currentLevel : state.currentLevel + 1,
         timeElapsed: 0,
         hintsUsed: 0,
@@ -107,12 +127,11 @@ function loadState(): GameState {
     if (!raw) return initialState;
     const saved = JSON.parse(raw) as Partial<GameState>;
     // Eksik ya da bozuk alan varsa varsayılan değerle doldur.
-    return {
+       return {
       ...initialState,
       ...saved,
-      completedLevels: Array.isArray(saved.completedLevels)
-        ? saved.completedLevels
-        : [],
+      completedLevels: Array.isArray(saved.completedLevels) ? saved.completedLevels : [],
+      levelResults: Array.isArray(saved.levelResults) ? saved.levelResults : [],
     };
   } catch {
     return initialState;

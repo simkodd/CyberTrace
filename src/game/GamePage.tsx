@@ -10,19 +10,18 @@ import { useWindows } from "./os/Usewindows";
 import { appById, type AppId } from "./os/apps";
 import FileExplorer from "./apps/FileExplorer";
 import TextViewer from "./apps/TextViewer";
-import PacketViewer from "./apps/PacketViewer";
-import CipherTool from "./apps/CipherTool";
 import LogViewer from "./apps/LogViewer";
+import PacketViewer from "./apps/PacketViewer";
 import WebBrowser from "./apps/WebBrowser";
-import KeywordSubmit from "./apps/KeywordSubmit";
-
+import CipherTool from "./apps/CipherTool";
 import MailClient, { type Email } from "./apps/MailClient";
-
+import KeywordSubmit from "./apps/KeywordSubmit";
 import LevelComplete, { type ScoreBreakdown } from "./apps/LevelComplete";
-import GameComplete from "./apps/GameComplete";
+import MissionComplete from "./apps/MissionComplete";
 import { calculateScore, checkKeyword, getLevel } from "./engine/levelRunner";
 import os from "./os/os.module.css";
 import styles from "./GamePage.module.css";
+
 // Ekran 1024 px'ten dar mı? Pencere boyutu değişince güncellenir.
 const NARROW_QUERY = "(max-width: 1023px)";
 function useIsNarrow() {
@@ -35,11 +34,12 @@ function useIsNarrow() {
   }, []);
   return narrow;
 }
+
 /** /play: tarayıcıda çalışan sanal işletim sisteminin ana ekranı. */
 export default function GamePage() {
   const { state, dispatch } = useGame();
   const level = getLevel(state.currentLevel);
-    const narrow = useIsNarrow();
+  const narrow = useIsNarrow();
 
   // Sayfa açılınca oyunu başlat; süre akmaya başlar.
   useEffect(() => {
@@ -51,7 +51,7 @@ export default function GamePage() {
   const openApp = (id: AppId) => win.open(id, appById(id).title);
   const openApps = win.windows.map((w) => w.id as AppId);
 
-    // Text Viewer'da ve Log Viewer'da açık olan dosyalar (File Explorer'dan seçilir).
+  // Text Viewer'da ve Log Viewer'da açık olan dosyalar (File Explorer'dan seçilir).
   const [openFile, setOpenFile] = useState<string | null>(null);
   const [openLog, setOpenLog] = useState<string | null>(null);
 
@@ -78,16 +78,14 @@ export default function GamePage() {
         return <TextViewer fileName={openFile} />;
       case "logs":
         return <LogViewer key={level?.id} selected={openLog} onSelect={setOpenLog} />;
-              case "packets":
-        return <PacketViewer />;
+      case "packets":
+        return <PacketViewer key={level?.id} />;
       case "browser":
         return <WebBrowser key={level?.id} site={level?.site} />;
       case "cipher":
         return <CipherTool />;
-
       case "mail":
         return <MailClient key={level?.id} emails={(level?.emails ?? []) as Email[]} />;
-
       case "keyword":
         if (!level) return <p>No keyword needed yet.</p>;
         return (
@@ -111,12 +109,14 @@ export default function GamePage() {
         return <p>{appById(id).title} — coming soon.</p>;
     }
   };
-    if (narrow)
+
+  if (narrow)
     return (
       <div className={styles.screen}>
         <NarrowNotice />
       </div>
     );
+
   return (
     <div className={styles.screen}>
       <header className={os.topbar}>
@@ -146,6 +146,7 @@ export default function GamePage() {
 
       <Taskbar openApps={openApps} activeId={win.activeId as AppId | null} onSelect={win.focus} />
 
+      {/* Seviye sonu: puan dökümü */}
       {completed ? (
         <LevelComplete
           level={state.currentLevel}
@@ -153,17 +154,19 @@ export default function GamePage() {
           breakdown={completed}
           isLast={state.currentLevel >= LAST_LEVEL}
           onNext={() => {
-            dispatch({ type: "COMPLETE_LEVEL", points: completed.total });
+            dispatch({ type: "COMPLETE_LEVEL", points: completed.total, time: completed.timeElapsed });
             setCompleted(null);
           }}
         />
       ) : null}
-            {state.status === "complete" && !completed ? (
-        <GameComplete
-          score={state.score}
-          completedLevels={state.completedLevels.length}
-          totalLevels={5}
-          onPlayAgain={() => dispatch({ type: "RESET" })}
+
+      {/* Oyun sonu: 5 seviyenin dökümü, Play again */}
+      {state.status === "complete" && !completed ? (
+        <MissionComplete
+          onPlayAgain={() => {
+            win.windows.forEach((w) => win.close(w.id));
+            dispatch({ type: "RESET" });
+          }}
         />
       ) : null}
     </div>
