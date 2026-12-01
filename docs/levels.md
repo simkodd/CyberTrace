@@ -230,3 +230,94 @@ Oltalama saldırısı fark edildi ama saldırgan başka bir yol buldu. Gece 02:4
 **Jüriye anlatılacak fikir:** Tek bir başarısız giriş normaldir (somia). Başarısız denemeler ve sonra vazgeçmek bir taramadır (192.0.2.50). Aynı IP'den çok sayıda başarısız deneme ve **ardından bir başarı**, bir brute-force saldırısının işe yaradığını gösterir. Bundan sonraki `sudo` satırları da saldırganın yetki aldığını ve kalıcılık için yeni bir hesap açtığını gösterir.
 
 **IP adresleri:** 198.51.100.x, 192.0.2.x ve 203.0.113.x belgeleme için ayrılmış aralıklardır; 10.0.0.x özel (iç) ağdır. Hiçbiri gerçek bir kişiye ait değildir.
+
+## 7. Level 5 — Network Security (final)
+
+### Sözleşme (Somia + Seda, 3. buluşma)
+
+`level5.json` iki yeni alan getiriyor. Tipler `levelRunner.ts`'e eklenecek:
+
+```ts
+export type Packet = {
+  id: number;          // 1'den başlayan sıra no
+  time: string;        // "03:00:00"
+  src: string;         // kaynak IP
+  dst: string;         // hedef IP
+  port: number;        // hedef ya da hizmet portu (53, 443, 4444…)
+  protocol: string;    // "DNS" | "HTTPS" | "SMTP" | "IMAPS" | "NTP" | "TCP"
+  size: number;        // bayt
+  info: string;        // tek satırlık özet (tabloda görünür)
+  payload?: string;    // ayrıntı panelinde görünür; düz metin, kopyalanabilir olmalı
+};
+
+export type NetworkDevice = {
+  id: string;
+  label: string;
+  ip: string;          // "internet" için boş
+  kind: "gateway" | "server" | "workstation" | "internet";
+};
+
+export type LevelNetwork = {
+  devices: NetworkDevice[];
+  links: [string, string][];   // cihaz id çiftleri
+  compromised: string;         // seviye bitince kırmızı yanacak cihazın id'si
+};
+
+// LevelData'ya:
+packets?: Packet[];
+network?: LevelNetwork;
+finalMessage?: string;        // MissionComplete ekranında gösterilir
+```
+
+**PacketViewer (Seda) için beklenenler**
+- Must: tablo (No, Time, Source, Destination, Port, Protocol, Size, Info); satıra tıklayınca ayrıntı paneli, `payload` varsa seçilip kopyalanabilir metin olarak.
+- Should: Time, Size, Port sütunlarına göre sıralama; arama/filtre kutusu (IP ya da port).
+- Not: `payload` metin olarak gösterilir, asla HTML olarak işlenmez.
+
+**NetworkMap (Seda, Could/Should)**: `network.devices` ve `network.links` ile basit SVG; seviye bitince `compromised` cihaz kırmızı.
+
+### Senaryo
+
+Saldırgan (198.51.100.77) portaldan çaldığı müşteri listesini şirketin eski bir geliştirme bilgisayarı **dev-ws23 (10.0.0.23)** üzerinden dışarı çıkarıyor. Gece 03:00'te bu makine, alışılmadık **4444** portundan saldırganın IP'sine art arda büyük paketler gönderiyor. İlk veri paketinin içeriği Base64: Level 1'deki Cipher Tool ile çözülünce saldırganın takma adı ortaya çıkıyor. Oyun böylece ilk seviyeye dönerek kapanıyor.
+
+**Mission metni (oyunda):**
+`The stolen customer list is leaving the company. Inspect the night's network traffic, find the machine sending it out and decode what it sent.`
+
+**Keyword: `SHADOWFOX`**
+
+**Uygulamalar:** FileExplorer, TextViewer, **PacketViewer (yeni)**, **NetworkMap (yeni)**, CipherTool, KeywordSubmit
+
+**Dosya:** `incident-ticket.txt`: görev, normal portların listesi (53, 443, 587, 993, 123), keyword'ün "AGENT" adı olduğu.
+
+### Paket kaydı (35 paket, 02:50–03:05)
+
+| Tür | Paketler | Rolü |
+|---|---|---|
+| DNS (53) | Seda, Somia, srv01, gateway sorguları | Normal |
+| HTTPS (443) | Seda → portal, srv01 → güncelleme sunucusu, Somia → web | Normal (bazıları 1460 bayt, ama **içeri** gelen) |
+| IMAPS (993), SMTP (587) | Somia posta okuyor; Seda ekli bir e-posta gönderiyor | Normal. **Çeldirici:** Seda'nın SMTP paketinde de Base64 var, çözülünce "Cafeteria menu…" çıkıyor. Base64 tek başına saldırı değil. |
+| NTP (123) | Gateway saat eşitliyor | Normal |
+| DNS (02:58) | dev-ws23 `cdn.example.net` soruyor → cevap **198.51.100.77** | İlk iz: masum görünen bir ad saldırganın IP'sine çıkıyor |
+| **TCP 4444 (02:59–03:00)** | dev-ws23 → 198.51.100.77: el sıkışma, **182 baytlık ilk veri paketi (imza)**, ardından **5 × 1460 bayt** "part 2/6…6/6" | **Sızıntı** |
+
+İlk veri paketinin `payload` alanı:
+`QUdFTlQ9U0hBRE9XRk9YO0ZJTEU9bmlnaHRvd2wtY3VzdG9tZXJzLnhsc3g7UEFSVD0xLzY=`
+→ Base64 çözülünce: `AGENT=SHADOWFOX;FILE=nightowl-customers.xlsx;PART=1/6`
+
+### Çözüm yolu (kodla doğrulandı)
+1. Bileti oku → normal portlar listesi, aranan şey AGENT adı.
+2. PacketViewer → bilinen portlar dışında tek port var: **4444**, yalnızca 10.0.0.23 ↔ 198.51.100.77 arasında.
+3. Hedef IP tanıdık: Level 3 ve 4'teki saldırgan. 10.0.0.23 dışarı 5 tane 1460 baytlık paket gönderiyor.
+4. İlk veri paketini (No. 22) aç → `payload`'ı kopyala → Cipher Tool → Base64 decode.
+5. Keyword: **`SHADOWFOX`**
+
+### İpuçları
+1. `Normal traffic uses well-known ports (53, 443, 587, 993, 123). Look for a port that does not fit.`
+2. `Which internal machine sends many big packets to that port, and have you seen the destination IP before?`
+3. `Copy the payload of the first Data packet to 198.51.100.77:4444 into Cipher Tool and decode the Base64. The keyword is the AGENT name.`
+
+### Final mesajı (`finalMessage`)
+> Case closed. You traced the whole attack: a phishing campaign, a brute-forced SSH account (deploy), a broken access check on the document portal (#1007) and, finally, the stolen customer list leaving through dev-ws23 to 198.51.100.77 on port 4444. dev-ws23 has been isolated, the attacker's IP is blocked and the deploy password has been reset. Trust nothing, trace everything.
+
+### Jüriye anlatılacak fikir
+Ağda olağan trafik **bilinen portlar** üzerinden akar: 53 DNS, 443 web, 587/993 e-posta. Olağandışı olanı yakalamak için "ne normal?" sorusunun cevabını bilmek gerekir. Burada üç işaret üst üste biniyor: **gece saati**, **alışılmadık port (4444)** ve **içeriden dışarıya büyük veri**. Hedef IP'nin önceki olaylarla aynı olması, saldırının baştan sona tek bir zincir olduğunu gösterir. Son adımda Level 1'deki Base64 bilgisi yeniden kullanılır: kodlama gizlemez, sadece taşır.
