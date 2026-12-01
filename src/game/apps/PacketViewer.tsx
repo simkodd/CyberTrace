@@ -3,18 +3,18 @@ import { useLevelRunner } from "../engine/levelRunner";
 import type { Packet } from "../engine/levelRunner";
 import styles from "./tools.module.css";
 
-type SortKey = "no" | "time" | "port" | "size";
+type SortKey = "id" | "time" | "port" | "size";
 type SortDir = "asc" | "desc";
 
 const COLUMNS: { key: keyof Packet; label: string; sortable?: SortKey }[] = [
-  { key: "no", label: "No", sortable: "no" },
+  { key: "id", label: "No", sortable: "id" },
   { key: "time", label: "Time", sortable: "time" },
   { key: "src", label: "Source" },
   { key: "dst", label: "Destination" },
   { key: "port", label: "Port", sortable: "port" },
   { key: "protocol", label: "Proto" },
   { key: "size", label: "Size", sortable: "size" },
-  { key: "summary", label: "Summary" },
+  { key: "info", label: "Summary" },
 ];
 
 /** Ağ trafiği kaydı: filtrelenebilir, sıralanabilir tablo + seçilen paketin ayrıntısı. */
@@ -23,7 +23,7 @@ export default function PacketViewer() {
   const packets = level?.packets ?? [];
 
   const [query, setQuery] = useState("");
-  const [sortKey, setSortKey] = useState<SortKey>("no");
+  const [sortKey, setSortKey] = useState<SortKey>("id");
   const [sortDir, setSortDir] = useState<SortDir>("asc");
   const [selectedNo, setSelectedNo] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
@@ -34,7 +34,7 @@ export default function PacketViewer() {
   const visible = useMemo(() => {
     const filtered = q
       ? packets.filter((p) =>
-          [p.time, p.src, p.dst, p.port, p.protocol, p.size, p.summary]
+          [p.time, p.src, p.dst, p.port, p.protocol, p.size, p.info]
             .join(" ")
             .toLocaleLowerCase("en-US")
             .includes(q),
@@ -50,7 +50,7 @@ export default function PacketViewer() {
     });
   }, [packets, q, sortKey, sortDir]);
 
-  const selected = packets.find((p) => p.no === selectedNo) ?? null;
+  const selected = packets.find((p) => p.id === selectedNo) ?? null;
 
   const onSort = (key: SortKey) => {
     if (key === sortKey) {
@@ -118,15 +118,15 @@ export default function PacketViewer() {
           <tbody>
             {visible.map((p) => (
               <tr
-                key={p.no}
-                className={p.no === selectedNo ? styles.packetSelected : undefined}
-                onClick={() => setSelectedNo(p.no)}
+                key={p.id}
+                className={p.id === selectedNo ? styles.packetSelected : undefined}
+                onClick={() => setSelectedNo(p.id)}
                 tabIndex={0}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter") setSelectedNo(p.no);
+                  if (e.key === "Enter") setSelectedNo(p.id);
                 }}
               >
-                <td>{p.no}</td>
+                <td>{p.id}</td>
                 <td>{p.time}</td>
                 <td>{p.src}</td>
                 <td>{p.dst}</td>
@@ -135,7 +135,7 @@ export default function PacketViewer() {
                   <span className={styles.protoTag}>{p.protocol}</span>
                 </td>
                 <td className={styles.num}>{p.size}</td>
-                <td className={styles.summary}>{p.summary}</td>
+                <td className={styles.info}>{p.info}</td>
               </tr>
             ))}
           </tbody>
@@ -145,7 +145,7 @@ export default function PacketViewer() {
       {selected ? (
         <div className={styles.packetDetail}>
           <div className={styles.toolbar}>
-            <span className={styles.path}>Packet #{selected.no}</span>
+            <span className={styles.path}>Packet #{selected.id}</span>
             {selected.payload ? (
               <button type="button" className={styles.smallButton} onClick={copyPayload}>
                 {copied ? "Copied" : "Copy payload"}
@@ -158,7 +158,7 @@ Source:      ${selected.src}
 Destination: ${selected.dst}:${selected.port}
 Protocol:    ${selected.protocol}
 Size:        ${selected.size} bytes
-Summary:     ${selected.summary}`}
+Summary:     ${selected.info}`}
             {selected.payload ? `\n\nPayload:\n${selected.payload}` : ""}
           </pre>
         </div>
