@@ -1,0 +1,459 @@
+{
+  "id": 5,
+  "title": "Network Security",
+  "mission": "The stolen customer list is leaving the company. Inspect the night's network traffic, find the machine sending it out and decode what it sent.",
+  "files": [
+    {
+      "name": "incident-ticket.txt",
+      "type": "text",
+      "content": "INCIDENT #0313 - priority CRITICAL\nOpened: Nov 05 03:15 by the network team\n\nThe firewall saw unusual outbound traffic during the night.\nWe think the stolen file (nightowl-customers.xlsx, see #0312) is leaving the company.\n\nAttached: capture.txt export of the packet capture (02:50 - 03:05).\n\nTask: find which internal machine is sending the data out and decode what it sent.\nThe keyword is the attacker's AGENT name.\n\nNormal traffic for reference:\n  53 DNS  |  443 HTTPS (web)  |  587 SMTP, 993 IMAPS (mail)  |  123 NTP (time)"
+    }
+  ],
+  "packets": [
+    {
+      "id": 1,
+      "time": "02:50:04",
+      "src": "10.0.0.15",
+      "dst": "192.0.2.53",
+      "port": 53,
+      "protocol": "DNS",
+      "size": 74,
+      "info": "Query A portal.corp.example.com"
+    },
+    {
+      "id": 2,
+      "time": "02:50:04",
+      "src": "192.0.2.53",
+      "dst": "10.0.0.15",
+      "port": 53,
+      "protocol": "DNS",
+      "size": 90,
+      "info": "Response A 10.0.0.12"
+    },
+    {
+      "id": 3,
+      "time": "02:50:05",
+      "src": "10.0.0.15",
+      "dst": "10.0.0.12",
+      "port": 443,
+      "protocol": "HTTPS",
+      "size": 517,
+      "info": "TLS Client Hello"
+    },
+    {
+      "id": 4,
+      "time": "02:50:06",
+      "src": "10.0.0.12",
+      "dst": "10.0.0.15",
+      "port": 443,
+      "protocol": "HTTPS",
+      "size": 1460,
+      "info": "TLS application data (page)"
+    },
+    {
+      "id": 5,
+      "time": "02:51:10",
+      "src": "10.0.0.22",
+      "dst": "192.0.2.53",
+      "port": 53,
+      "protocol": "DNS",
+      "size": 71,
+      "info": "Query A mail.example.org"
+    },
+    {
+      "id": 6,
+      "time": "02:51:10",
+      "src": "192.0.2.53",
+      "dst": "10.0.0.22",
+      "port": 53,
+      "protocol": "DNS",
+      "size": 87,
+      "info": "Response A 203.0.113.25"
+    },
+    {
+      "id": 7,
+      "time": "02:51:11",
+      "src": "10.0.0.22",
+      "dst": "203.0.113.25",
+      "port": 993,
+      "protocol": "IMAPS",
+      "size": 240,
+      "info": "Fetch new messages"
+    },
+    {
+      "id": 8,
+      "time": "02:51:12",
+      "src": "203.0.113.25",
+      "dst": "10.0.0.22",
+      "port": 993,
+      "protocol": "IMAPS",
+      "size": 1460,
+      "info": "Message body"
+    },
+    {
+      "id": 9,
+      "time": "02:52:30",
+      "src": "10.0.0.10",
+      "dst": "192.0.2.53",
+      "port": 53,
+      "protocol": "DNS",
+      "size": 76,
+      "info": "Query A updates.example.com"
+    },
+    {
+      "id": 10,
+      "time": "02:52:31",
+      "src": "10.0.0.10",
+      "dst": "203.0.113.80",
+      "port": 443,
+      "protocol": "HTTPS",
+      "size": 620,
+      "info": "TLS application data"
+    },
+    {
+      "id": 11,
+      "time": "02:52:32",
+      "src": "203.0.113.80",
+      "dst": "10.0.0.10",
+      "port": 443,
+      "protocol": "HTTPS",
+      "size": 1460,
+      "info": "TLS application data (download)"
+    },
+    {
+      "id": 12,
+      "time": "02:53:40",
+      "src": "10.0.0.15",
+      "dst": "203.0.113.25",
+      "port": 587,
+      "protocol": "SMTP",
+      "size": 960,
+      "info": "Send mail: Re: menu (attachment, Base64)",
+      "payload": "Q2FmZXRlcmlhIG1lbnUgZm9yIG5leHQgd2VlayBpcyBhdHRhY2hlZC4="
+    },
+    {
+      "id": 13,
+      "time": "02:55:00",
+      "src": "10.0.0.1",
+      "dst": "192.0.2.53",
+      "port": 53,
+      "protocol": "DNS",
+      "size": 70,
+      "info": "Query A time.example.org"
+    },
+    {
+      "id": 14,
+      "time": "02:55:01",
+      "src": "10.0.0.1",
+      "dst": "203.0.113.123",
+      "port": 123,
+      "protocol": "NTP",
+      "size": 90,
+      "info": "Time sync"
+    },
+    {
+      "id": 15,
+      "time": "02:56:18",
+      "src": "10.0.0.22",
+      "dst": "203.0.113.81",
+      "port": 443,
+      "protocol": "HTTPS",
+      "size": 530,
+      "info": "TLS application data"
+    },
+    {
+      "id": 16,
+      "time": "02:56:19",
+      "src": "203.0.113.81",
+      "dst": "10.0.0.22",
+      "port": 443,
+      "protocol": "HTTPS",
+      "size": 1380,
+      "info": "TLS application data"
+    },
+    {
+      "id": 17,
+      "time": "02:58:02",
+      "src": "10.0.0.23",
+      "dst": "192.0.2.53",
+      "port": 53,
+      "protocol": "DNS",
+      "size": 74,
+      "info": "Query A cdn.example.net"
+    },
+    {
+      "id": 18,
+      "time": "02:58:03",
+      "src": "192.0.2.53",
+      "dst": "10.0.0.23",
+      "port": 53,
+      "protocol": "DNS",
+      "size": 90,
+      "info": "Response A 198.51.100.77"
+    },
+    {
+      "id": 19,
+      "time": "02:59:41",
+      "src": "10.0.0.23",
+      "dst": "198.51.100.77",
+      "port": 4444,
+      "protocol": "TCP",
+      "size": 74,
+      "info": "SYN"
+    },
+    {
+      "id": 20,
+      "time": "02:59:41",
+      "src": "198.51.100.77",
+      "dst": "10.0.0.23",
+      "port": 4444,
+      "protocol": "TCP",
+      "size": 74,
+      "info": "SYN-ACK"
+    },
+    {
+      "id": 21,
+      "time": "02:59:42",
+      "src": "10.0.0.23",
+      "dst": "198.51.100.77",
+      "port": 4444,
+      "protocol": "TCP",
+      "size": 66,
+      "info": "ACK"
+    },
+    {
+      "id": 22,
+      "time": "03:00:00",
+      "src": "10.0.0.23",
+      "dst": "198.51.100.77",
+      "port": 4444,
+      "protocol": "TCP",
+      "size": 182,
+      "info": "Data (Base64)",
+      "payload": "QUdFTlQ9U0hBRE9XRk9YO0ZJTEU9bmlnaHRvd2wtY3VzdG9tZXJzLnhsc3g7UEFSVD0xLzY="
+    },
+    {
+      "id": 23,
+      "time": "03:00:01",
+      "src": "10.0.0.23",
+      "dst": "198.51.100.77",
+      "port": 4444,
+      "protocol": "TCP",
+      "size": 1460,
+      "info": "Data (Base64) part 2/6",
+      "payload": "grcO7n8aUDm+8H7CNH8GbtCPXcdRJEfjQEMAAmtuVFWUoGVoXWTEmAu41FRKhyGpmgGtIZ61nPahXvbx"
+    },
+    {
+      "id": 24,
+      "time": "03:00:01",
+      "src": "10.0.0.23",
+      "dst": "198.51.100.77",
+      "port": 4444,
+      "protocol": "TCP",
+      "size": 1460,
+      "info": "Data (Base64) part 3/6",
+      "payload": "Wh2DC7fOCda7wATnF1xkPH3ssLWA7De8lxLdLmquuUuujS+fopxaKEye91IYKc8QebCA6ddKHBD8q2pC"
+    },
+    {
+      "id": 25,
+      "time": "03:00:02",
+      "src": "10.0.0.23",
+      "dst": "198.51.100.77",
+      "port": 4444,
+      "protocol": "TCP",
+      "size": 1460,
+      "info": "Data (Base64) part 4/6",
+      "payload": "Q9M2Vt6+TB7XlkjoVuj5ovWMlfDOSznBW/+tXC37i7ggthGcuo/4h5auWwXygKaM7ZO2soyw0bNY5rqr"
+    },
+    {
+      "id": 26,
+      "time": "03:00:02",
+      "src": "10.0.0.23",
+      "dst": "198.51.100.77",
+      "port": 4444,
+      "protocol": "TCP",
+      "size": 1460,
+      "info": "Data (Base64) part 5/6",
+      "payload": "SFVlufSQKNVX15qKDmRR4VxwXBXxc1QbRDiiXPdjEtTus8IkaHm/ALPPjtE6vxKaMJetlrRC1tG970hQ"
+    },
+    {
+      "id": 27,
+      "time": "03:00:03",
+      "src": "10.0.0.23",
+      "dst": "198.51.100.77",
+      "port": 4444,
+      "protocol": "TCP",
+      "size": 1460,
+      "info": "Data (Base64) part 6/6",
+      "payload": "w/RlRC6zAMM3pkimwNvdc/yV9cLEUYWa/oDUCqOd+5JJ9Aw+432WFEXIBvWMfPISffqJT5KW/PM8CECZ"
+    },
+    {
+      "id": 28,
+      "time": "03:00:04",
+      "src": "198.51.100.77",
+      "dst": "10.0.0.23",
+      "port": 4444,
+      "protocol": "TCP",
+      "size": 66,
+      "info": "ACK"
+    },
+    {
+      "id": 29,
+      "time": "03:00:05",
+      "src": "10.0.0.23",
+      "dst": "198.51.100.77",
+      "port": 4444,
+      "protocol": "TCP",
+      "size": 66,
+      "info": "FIN"
+    },
+    {
+      "id": 30,
+      "time": "03:01:20",
+      "src": "10.0.0.15",
+      "dst": "10.0.0.12",
+      "port": 443,
+      "protocol": "HTTPS",
+      "size": 480,
+      "info": "TLS application data"
+    },
+    {
+      "id": 31,
+      "time": "03:01:21",
+      "src": "10.0.0.12",
+      "dst": "10.0.0.15",
+      "port": 443,
+      "protocol": "HTTPS",
+      "size": 1210,
+      "info": "TLS application data"
+    },
+    {
+      "id": 32,
+      "time": "03:02:00",
+      "src": "10.0.0.10",
+      "dst": "192.0.2.53",
+      "port": 53,
+      "protocol": "DNS",
+      "size": 76,
+      "info": "Query A updates.example.com"
+    },
+    {
+      "id": 33,
+      "time": "03:03:45",
+      "src": "10.0.0.22",
+      "dst": "192.0.2.53",
+      "port": 53,
+      "protocol": "DNS",
+      "size": 71,
+      "info": "Query A mail.example.org"
+    },
+    {
+      "id": 34,
+      "time": "03:03:46",
+      "src": "10.0.0.22",
+      "dst": "203.0.113.25",
+      "port": 993,
+      "protocol": "IMAPS",
+      "size": 210,
+      "info": "Check new messages"
+    },
+    {
+      "id": 35,
+      "time": "03:05:00",
+      "src": "10.0.0.1",
+      "dst": "192.0.2.53",
+      "port": 53,
+      "protocol": "DNS",
+      "size": 70,
+      "info": "Query A time.example.org"
+    }
+  ],
+  "network": {
+    "devices": [
+      {
+        "id": "gw",
+        "label": "Firewall / Gateway",
+        "ip": "10.0.0.1",
+        "kind": "gateway"
+      },
+      {
+        "id": "srv01",
+        "label": "srv01 (SSH server)",
+        "ip": "10.0.0.10",
+        "kind": "server"
+      },
+      {
+        "id": "portal",
+        "label": "Document portal",
+        "ip": "10.0.0.12",
+        "kind": "server"
+      },
+      {
+        "id": "ws15",
+        "label": "Seda's laptop",
+        "ip": "10.0.0.15",
+        "kind": "workstation"
+      },
+      {
+        "id": "ws22",
+        "label": "Somia's laptop",
+        "ip": "10.0.0.22",
+        "kind": "workstation"
+      },
+      {
+        "id": "ws23",
+        "label": "dev-ws23 (old build PC)",
+        "ip": "10.0.0.23",
+        "kind": "workstation"
+      },
+      {
+        "id": "internet",
+        "label": "Internet",
+        "ip": "",
+        "kind": "internet"
+      }
+    ],
+    "links": [
+      [
+        "internet",
+        "gw"
+      ],
+      [
+        "gw",
+        "srv01"
+      ],
+      [
+        "gw",
+        "portal"
+      ],
+      [
+        "gw",
+        "ws15"
+      ],
+      [
+        "gw",
+        "ws22"
+      ],
+      [
+        "gw",
+        "ws23"
+      ]
+    ],
+    "compromised": "ws23"
+  },
+  "apps": [
+    "FileExplorer",
+    "TextViewer",
+    "PacketViewer",
+    "NetworkMap",
+    "CipherTool",
+    "KeywordSubmit"
+  ],
+  "keyword": "SHADOWFOX",
+  "hints": [
+    "Normal traffic uses well-known ports (53, 443, 587, 993, 123). Look for a port that does not fit.",
+    "Which internal machine sends many big packets to that port, and have you seen the destination IP before?",
+    "Copy the payload of the first Data packet to 198.51.100.77:4444 into Cipher Tool and decode the Base64. The keyword is the AGENT name."
+  ],
+  "finalMessage": "Case closed. You traced the whole attack: a phishing campaign, a brute-forced SSH account (deploy), a broken access check on the document portal (#1007) and, finally, the stolen customer list leaving through dev-ws23 to 198.51.100.77 on port 4444. dev-ws23 has been isolated, the attacker's IP is blocked and the deploy password has been reset. Trust nothing, trace everything."
+}
