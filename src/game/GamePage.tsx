@@ -13,6 +13,7 @@ import TextViewer from "./apps/TextViewer";
 import LogViewer from "./apps/LogViewer";
 import PacketViewer from "./apps/PacketViewer";
 import WebBrowser from "./apps/WebBrowser";
+import NetworkMap from "./apps/NetworkMap";
 import CipherTool from "./apps/CipherTool";
 import MailClient, { type Email } from "./apps/MailClient";
 import KeywordSubmit from "./apps/KeywordSubmit";
@@ -84,6 +85,8 @@ export default function GamePage() {
         return <WebBrowser key={level?.id} site={level?.site} />;
       case "cipher":
         return <CipherTool />;
+              case "map":
+        return <NetworkMap key={level?.id} />;
       case "mail":
         return <MailClient key={level?.id} emails={(level?.emails ?? []) as Email[]} />;
       case "keyword":

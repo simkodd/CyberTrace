@@ -315,3 +315,56 @@
   flex-direction: column;
   gap: 8px;
 }
+/* ---------- Network Map ---------- */
+.map {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  background: var(--os-raised);
+}
+
+.mapLink {
+  stroke: var(--os-muted);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+}
+
+.mapLinkActive {
+  stroke: var(--os-accent);
+  stroke-width: 2;
+}
+
+.mapNode {
+  cursor: pointer;
+  outline: none;
+}
+
+.mapNode rect {
+  fill: var(--os-surface);
+  stroke: var(--os-line);
+  stroke-width: 1;
+  transition: stroke 0.15s ease;
+}
+
+.mapNodeExternal rect {
+  stroke-dasharray: 4 3;
+}
+
+.mapNode:hover rect,
+.mapNode:focus-visible rect,
+.mapNodeSelected rect {
+  stroke: var(--os-accent);
+}
+
+.mapLabel {
+  fill: var(--os-text);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+.mapIp {
+  fill: var(--os-muted);
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  text-anchor: middle;
+}
