@@ -30,14 +30,14 @@ export type LevelSite = {
 };
 // Level 5: ağ trafiği kaydı (PacketViewer) ve ağ haritası (NetworkMap)
 export type Packet = {
-  no: number;
+  id: number;
   time: string; // "03:00:14"
   src: string;
   dst: string;
   port: number;
   protocol: string; // TCP, UDP, DNS, HTTPS…
   size: number; // bayt
-  summary: string;
+  info: string;
   payload?: string; // sadece önemli paketlerde
 };
 
