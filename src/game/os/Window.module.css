@@ -104,6 +104,8 @@
   padding: 16px;
   color: var(--os-text);
   overflow: auto;
+    scrollbar-width: thin;
+  scrollbar-color: var(--os-line) transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
