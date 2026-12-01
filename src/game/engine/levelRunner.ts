@@ -28,6 +28,31 @@ export type LevelSite = {
   home: string; // tarayıcının açılış adresi
   pages: Record<string, SitePage>; // adres → sayfa; listede olmayan adres 404
 };
+// Level 5: ağ trafiği kaydı (PacketViewer) ve ağ haritası (NetworkMap)
+export type Packet = {
+  no: number;
+  time: string; // "03:00:14"
+  src: string;
+  dst: string;
+  port: number;
+  protocol: string; // TCP, UDP, DNS, HTTPS…
+  size: number; // bayt
+  summary: string;
+  payload?: string; // sadece önemli paketlerde
+};
+
+export type NetworkDevice = {
+  id: string;
+  label: string;
+  ip: string;
+  compromised?: boolean;
+  external?: boolean;
+};
+
+export type LevelNetwork = {
+  devices: NetworkDevice[];
+  links: [string, string][];
+};
 export type LevelData = {
   id: number;
   title: string;
@@ -35,6 +60,8 @@ export type LevelData = {
   files: LevelFile[];
   emails?: LevelEmail[];
     site?: LevelSite;
+      packets?: Packet[];
+  network?: LevelNetwork;
   apps: string[];
   keyword: string;
   hints: string[];

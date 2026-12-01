@@ -10,6 +10,7 @@ import { useWindows } from "./os/Usewindows";
 import { appById, type AppId } from "./os/apps";
 import FileExplorer from "./apps/FileExplorer";
 import TextViewer from "./apps/TextViewer";
+import PacketViewer from "./apps/PacketViewer";
 import CipherTool from "./apps/CipherTool";
 import LogViewer from "./apps/LogViewer";
 import WebBrowser from "./apps/WebBrowser";
@@ -77,6 +78,8 @@ export default function GamePage() {
         return <TextViewer fileName={openFile} />;
       case "logs":
         return <LogViewer key={level?.id} selected={openLog} onSelect={setOpenLog} />;
+              case "packets":
+        return <PacketViewer />;
       case "browser":
         return <WebBrowser key={level?.id} site={level?.site} />;
       case "cipher":
