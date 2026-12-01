@@ -23,7 +23,7 @@ export type GameState = {
   status: GameStatus;
 };
 
-// Şu an 4 seviye var. Final'de 5 yapılacak.
+// Final Level.
 export const LAST_LEVEL = 5;
 
 export const initialState: GameState = {
