@@ -69,7 +69,15 @@ export default function GamePage() {
 
   // Doğru cevaptan sonra gösterilen puan dökümü (null = ekran kapalı).
   const [completed, setCompleted] = useState<ScoreBreakdown | null>(null);
-
+  // Oyunu baştan başlat: açık pencereleri kapat, ekranları temizle, durumu sıfırla.
+  // RESET oyunu "idle" yapar; yukarıdaki effect hemen START gönderir.
+  const restartGame = () => {
+    win.windows.forEach((w) => win.close(w.id));
+    setCompleted(null);
+    setOpenFile(null);
+    setOpenLog(null);
+    dispatch({ type: "RESET" });
+  };
   // Her pencerenin içinde hangi uygulamanın görüneceği.
   const renderApp = (id: AppId) => {
     switch (id) {
@@ -147,7 +155,12 @@ export default function GamePage() {
         <MissionPanel onSubmitClick={() => openApp("keyword")} />
       </main>
 
-      <Taskbar openApps={openApps} activeId={win.activeId as AppId | null} onSelect={win.focus} />
+           <Taskbar
+        openApps={openApps}
+        activeId={win.activeId as AppId | null}
+        onSelect={win.focus}
+        onRestart={restartGame}
+      />
 
       {/* Seviye sonu: puan dökümü */}
       {completed ? (
@@ -165,12 +178,7 @@ export default function GamePage() {
 
       {/* Oyun sonu: 5 seviyenin dökümü, Play again */}
       {state.status === "complete" && !completed ? (
-        <MissionComplete
-          onPlayAgain={() => {
-            win.windows.forEach((w) => win.close(w.id));
-            dispatch({ type: "RESET" });
-          }}
-        />
+               <MissionComplete onPlayAgain={restartGame} />
       ) : null}
     </div>
   );
