@@ -1,5 +1,5 @@
 import { useEffect, useState, type MouseEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { LEVELS, LEVELS_START, PILL_BLUR } from "../config";
 import LevelRail from "./LevelRail";
 import Logo from "./Logo";
@@ -7,24 +7,15 @@ import styles from "./Header.module.css";
 
 type Section = "mission" | "levels";
 
-function MenuIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className={styles.icon}>
-      <rect x="0" y="0" width="5" height="5" rx="1.4" />
-      <rect x="7" y="0" width="5" height="5" rx="1.4" />
-      <rect x="0" y="7" width="5" height="5" rx="1.4" />
-      <rect x="7" y="7" width="5" height="5" rx="1.4" />
-    </svg>
-  );
-}
+const STORAGE_KEY = "cybertrace-game"; // GameContext ile aynı anahtar
 
-// Landing sayfasının kaydırılabilir yüksekliği (piksel)
+/* ---------- Kaydırma yardımcıları ---------- */
+
 function scrollRange() {
   const main = document.querySelector("main");
   return main ? Math.max(0, main.offsetHeight - window.innerHeight) : 0;
 }
 
-// 0 (en üst) ile 1 (en alt) arası ilerleme
 function scrollProgress() {
   const main = document.querySelector("main");
   const range = scrollRange();
@@ -40,8 +31,32 @@ function scrollToProgress(p: number) {
   window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
 }
 
+// Seviyeler LEVELS_START'tan sona kadar eşit paylaşılıyor.
+const LEVEL_SPAN = (1 - LEVELS_START) / LEVELS;
+const levelCenter = (i: number) => LEVELS_START + LEVEL_SPAN * (i + 0.5);
+
+function currentLevelIndex(p: number) {
+  if (p < LEVELS_START) return -1;
+  return Math.min(LEVELS - 1, Math.floor((p - LEVELS_START) / LEVEL_SPAN));
+}
+
+/* ---------- Kayıtlı oyun (bu tarayıcıda) ---------- */
+
+function hasSavedGame(): boolean {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const s = JSON.parse(raw) as { status?: string };
+    return s.status === "playing" || s.status === "complete";
+  } catch {
+    return false;
+  }
+}
+
 export default function Header({ revealed }: { revealed: boolean }) {
   const [section, setSection] = useState<Section>("mission");
+  const [saved] = useState(hasSavedGame); // landing her açıldığında yeniden okunur
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onScroll = () => setSection(scrollProgress() >= LEVELS_START ? "levels" : "mission");
@@ -50,20 +65,36 @@ export default function Header({ revealed }: { revealed: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const go = (target: Section) => (e: MouseEvent<HTMLAnchorElement>) => {
+  const goMission = (e: MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-        // Levels: "Five levels. One way out." yazısının tamamen göründüğü nokta
-        // Levels: Level 1'in ortası. Seviyeler LEVELS_START'tan sona kadar eşit paylaşılıyor.
-    const levelSpan = (1 - LEVELS_START) / LEVELS;
-    const levelsAt = LEVELS_START + levelSpan * 0.5;
-    scrollToProgress(target === "mission" ? 0 : levelsAt);
+    scrollToProgress(0);
+  };
+
+  // Levels: ilk basışta Level 1; seviyelerdeyken her basışta bir sonraki seviye.
+  const goLevels = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const current = currentLevelIndex(scrollProgress());
+    const next = current < 0 ? 0 : (current + 1) % LEVELS;
+    scrollToProgress(levelCenter(next));
+  };
+
+  // New game: kayıt varsa onay ister, kaydı siler, oyunu Level 1'den açar.
+  const newGame = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    if (saved && !window.confirm("Start a new game? Your current progress will be lost.")) return;
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // kayıt silinemezse oyun yine açılır
+    }
+    navigate("/play");
   };
 
   const linkClass = (s: Section) => `${styles.link} ${section === s ? styles.active : ""}`;
 
   return (
     <header className={`${styles.header} ${revealed ? styles.revealed : ""}`}>
-      <a href="#mission" onClick={go("mission")} className={styles.logoLink} aria-label="CyberTrace">
+      <a href="#mission" onClick={goMission} className={styles.logoLink} aria-label="CyberTrace">
         <Logo />
       </a>
 
@@ -74,7 +105,7 @@ export default function Header({ revealed }: { revealed: boolean }) {
           <canvas data-blur={PILL_BLUR} className={styles.glass} aria-hidden="true" />
           <a
             href="#mission"
-            onClick={go("mission")}
+            onClick={goMission}
             className={linkClass("mission")}
             aria-current={section === "mission" ? "true" : undefined}
           >
@@ -82,24 +113,21 @@ export default function Header({ revealed }: { revealed: boolean }) {
           </a>
           <a
             href="#levels"
-            onClick={go("levels")}
+            onClick={goLevels}
             className={linkClass("levels")}
             aria-current={section === "levels" ? "true" : undefined}
           >
             Levels
           </a>
-          <Link to="/play" className={styles.link}>
-            Play
-          </Link>
+          <a href="/play" onClick={newGame} className={styles.link}>
+            New game
+          </a>
+          {saved ? (
+            <Link to="/play" className={styles.link}>
+              Continue
+            </Link>
+          ) : null}
         </nav>
-        <div className={styles.menu}>
-          <button type="button" className={styles.menuLabel}>
-            Menu
-          </button>
-          <button type="button" className={styles.menuRound} aria-label="Open menu">
-            <MenuIcon />
-          </button>
-        </div>
       </div>
     </header>
   );
