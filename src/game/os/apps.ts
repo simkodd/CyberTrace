@@ -1,4 +1,4 @@
-export type AppId = "files" | "viewer" | "logs" | "browser" | "cipher" | "keyword" | "mail";
+export type AppId = "files" | "viewer" | "logs" | "packets" | "browser" | "cipher" | "keyword" | "mail";
 export type AppInfo = {
   id: AppId;
   component: string; // level JSON'undaki "apps" listesinde geçen ad
@@ -11,6 +11,7 @@ export const APPS: AppInfo[] = [
   { id: "files", component: "FileExplorer", label: "Files", title: "File Explorer", glyph: "▤" },
   { id: "viewer", component: "TextViewer", label: "Viewer", title: "Text Viewer", glyph: "≡" },
   { id: "logs", component: "LogViewer", label: "Logs", title: "Log Viewer", glyph: ">_" },
+  { id: "packets", component: "PacketViewer", label: "Packets", title: "Packet Viewer", glyph: "⇄" },
   { id: "browser", component: "WebBrowser", label: "Browser", title: "Web Browser", glyph: "◎" },
   { id: "cipher", component: "CipherTool", label: "Cipher", title: "Cipher Tool", glyph: "#" },
   { id: "keyword", component: "KeywordSubmit", label: "Keyword", title: "Submit Keyword", glyph: "*" },
