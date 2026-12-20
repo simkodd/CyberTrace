@@ -7,7 +7,6 @@ import App from "./App";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import { GameProvider } from "./game/GameContext";
-import DebugPanel from "./game/DebugPanel";
 import GamePage from "./game/GamePage";
 
 createRoot(document.getElementById("root")!).render(
@@ -22,16 +21,6 @@ createRoot(document.getElementById("root")!).render(
           element={
             <GameProvider>
               <GamePage />
-            </GameProvider>
-          }
-        />
-
-        {/* Somia'nın test paneli: geliştirme sırasında durumu kontrol etmek için */}
-        <Route
-          path="/debug"
-          element={
-            <GameProvider>
-              <DebugPanel />
             </GameProvider>
           }
         />
