@@ -15,7 +15,7 @@ services:
     ports:
       - "8080:8080"
     environment:
-      TEAM_NAME: ${TEAM_NAME:-Seda & Somia}
+      TEAM_NAME: ${TEAM_NAME:-Sedanur Yardımcı & Somia Atef}
       STUDENT_IDS: ${STUDENT_IDS:-STUDENT_ID_1,STUDENT_ID_2}
       LOG_LEVEL: info
     labels:
@@ -68,7 +68,7 @@ services:
       GF_SECURITY_ADMIN_USER: ${GF_ADMIN_USER:-admin}
       GF_SECURITY_ADMIN_PASSWORD: ${GF_ADMIN_PASSWORD:-admin}
       GF_USERS_ALLOW_SIGN_UP: "false"
-      TEAM_NAME: ${TEAM_NAME:-Seda & Somia}
+      TEAM_NAME: ${TEAM_NAME:-Sedanur Yardımcı & Somia Atef}
     volumes:
       - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro

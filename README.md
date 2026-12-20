@@ -11,7 +11,7 @@ whole system packaged, automatically built and observable:
 | Monitoring | **Prometheus + Grafana** (dashboard + alert rules) | `monitoring/prometheus/`, `monitoring/grafana/` |
 | Logging (bonus) | **Grafana Loki** with **Grafana Alloy** as collector | `monitoring/loki/`, `monitoring/alloy/` |
 
-Team: Seda & Somia – ESOF401 Software Deployment and Maintenance (Volkan Abur), 2026-27.
+Team: Sedanur Yardımcı & Somia Atef – ESOF401 Software Deployment and Maintenance (Volkan Abur), 2026-27.
 
 ## Architecture
 
