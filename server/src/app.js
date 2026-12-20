@@ -100,10 +100,12 @@ export function createApp({ levels = loadLevels(), publicDir = process.env.PUBLI
     app.get("/{*splat}", (_req, res) => res.sendFile(join(publicDir, "index.html")));
   }
 
-  // Last stop for thrown errors: log at "error" level with the stack, answer 500.
+  // Last stop for thrown errors: answer 500. Handing the error to pino-http
+  // (res.err) makes the request log line carry the real error and stack,
+  // so each failure is logged once, at "error" level.
   // eslint-disable-next-line no-unused-vars
   app.use((err, req, res, _next) => {
-    req.log.error({ err }, err.message);
+    res.err = err;
     res.status(500).json({ error: "internal server error" });
   });
 

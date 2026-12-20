@@ -15,6 +15,8 @@ Team: Seda & Somia – ESOF401 Software Deployment and Maintenance (Volkan Abur)
 
 ## Architecture
 
+![Architecture](docs/architecture.png)
+
 ```
  developer ──git push──▶ GitHub ──▶ GitHub Actions: build → test → package ──push──▶ ghcr.io/simkodd/cybertrace
                                                                                           │ docker pull / build
