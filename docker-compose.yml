@@ -16,7 +16,7 @@ services:
       - "8080:8080"
     environment:
       TEAM_NAME: ${TEAM_NAME:-Sedanur Yardımcı & Somia Atef}
-      STUDENT_IDS: ${STUDENT_IDS:-STUDENT_ID_1,STUDENT_ID_2}
+      STUDENT_IDS: ${STUDENT_IDS:-20222022440,20232022018}
       LOG_LEVEL: info
     labels:
       logging: "alloy"   # Alloy only collects logs from containers with this label

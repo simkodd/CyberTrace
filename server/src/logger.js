@@ -3,7 +3,7 @@
 import pino from "pino";
 
 export const TEAM = process.env.TEAM_NAME || "Seda & Somia";
-export const STUDENT_IDS = process.env.STUDENT_IDS || "STUDENT_ID_1,STUDENT_ID_2";
+export const STUDENT_IDS = process.env.STUDENT_IDS || "20222022440,20232022018";
 
 export const logger = pino({
   level: process.env.LOG_LEVEL || "info",

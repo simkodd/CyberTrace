@@ -1,8 +1,36 @@
-# CyberTrace – From Code to Production
+# CyberTrace
 
-CyberTrace is a browser cyber-security puzzle game (React 19 + Vite + TypeScript, 5 levels).
-For the ESOF401 final assignment we added a small **CyberTrace API** (Node.js/Express) and made the
-whole system packaged, automatically built and observable:
+*Trust nothing, trace everything.*
+
+CyberTrace is a gamified, browser-based cybersecurity escape room and CTF simulation. The player works inside a
+virtual operating system in the browser and traces one attacker through five story-based levels. Nothing needs to be
+installed and every attack is simulated with fictional data.
+
+Graduation Project (ESOF433), Software Engineering, İstanbul Nişantaşı University, 2026-27 ·
+Advisor: Sibel Boran, Ph.D. · Team: **Sedanur Yardımcı (20222022440)** & **Somia Atef (20232022018)**
+
+## The game
+
+| # | Level | What the player does | New apps |
+|---|---|---|---|
+| 1 | Cryptography | Decodes a Base64 + Caesar note (with any web tool) and a clue from a sticky note | File Explorer, Text Viewer |
+| 2 | Phishing | Finds the 3 fake e-mails among 6 by checking senders, headers and links | Mail Client |
+| 3 | Log Analysis | Finds the brute-force attack in `auth.log` and the account that was taken over | Log Viewer |
+| 4 | Vulnerabilities | Uses a broken access check (IDOR) on a document portal to find the stolen file | Web Browser |
+| 5 | Network Security | Finds the machine leaking data on port 4444 and decodes the packet | Packet Viewer, Network Map, Cipher Tool |
+
+- Landing page (`/`): preloader, intro screen, 3D shield emblem and a WebGL scroll story.
+- Game (`/play`): desktop, draggable windows, HUD (level, score, time), mission panel, 3 hints per level,
+  keyword check, progress saved in `localStorage`, Mission Complete screen with per-level results.
+- Scoring: 1000 points per level, −100 per hint, −25 per wrong keyword, time bonus `max(0, 300 − seconds)`.
+- Level design, solutions and talking points: [`docs/levels.md`](docs/levels.md). Manual test list: [`docs/test-checklist.md`](docs/test-checklist.md).
+
+Tech: React 19, TypeScript (strict), Vite, React Router, CSS Modules with design tokens, WebGL 1 / Canvas 2D / CSS 3D.
+
+## From code to production (ESOF401)
+
+For the ESOF401 Software Deployment and Maintenance assignment (Volkan Abur) we added a small **CyberTrace API**
+(Node.js/Express) and made the whole system packaged, automatically built and observable:
 
 | Phase | Tool | Where |
 |---|---|---|
@@ -10,8 +38,6 @@ whole system packaged, automatically built and observable:
 | Deployment (CI/CD) | **GitHub Actions** → GitHub Container Registry | `.github/workflows/ci.yml` |
 | Monitoring | **Prometheus + Grafana** (dashboard + alert rules) | `monitoring/prometheus/`, `monitoring/grafana/` |
 | Logging (bonus) | **Grafana Loki** with **Grafana Alloy** as collector | `monitoring/loki/`, `monitoring/alloy/` |
-
-Team: Sedanur Yardımcı & Somia Atef – ESOF401 Software Deployment and Maintenance (Volkan Abur), 2026-27.
 
 ## Architecture
 
