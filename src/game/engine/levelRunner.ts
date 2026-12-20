@@ -1,4 +1,5 @@
 import { useGame, type GameState } from "../GameContext";
+import { reportSubmit } from "../../lib/api";
 
 /* ------------------------------------------------------------------ */
 /* 1. Seviye verisinin tipleri (docs/levels.md ile aynı)                */
@@ -147,6 +148,7 @@ export function useLevelRunner() {
   const submit = (input: string): SubmitResult => {
     if (!normalizeKeyword(input)) return { status: "empty" };
     if (!level || state.status !== "playing") return { status: "wrong" };
+    reportSubmit(level.id, input);
 
     if (!checkKeyword(level, input)) {
       dispatch({ type: "WRONG_ANSWER" });
