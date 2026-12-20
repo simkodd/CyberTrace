@@ -1,0 +1,32 @@
+groups:
+  - name: cybertrace
+    rules:
+      - alert: CyberTraceDown
+        expr: up{job="cybertrace-api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "CyberTrace API is down"
+          description: "Prometheus could not scrape {{ $labels.instance }} for 30 seconds."
+
+      - alert: CyberTraceHighErrorRate
+        # share of 5xx responses over the last minute is above 5 %
+        expr: |
+          sum(rate(http_requests_total{job="cybertrace-api",status=~"5.."}[1m]))
+            / sum(rate(http_requests_total{job="cybertrace-api"}[1m])) > 0.05
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "CyberTrace 5xx error rate above 5 %"
+          description: "{{ $value | humanizePercentage }} of requests failed in the last minute."
+
+      - alert: CyberTraceSlowResponses
+        expr: |
+          histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="cybertrace-api"}[5m]))) > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CyberTrace p95 response time above 500 ms"
